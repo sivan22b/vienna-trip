@@ -1,5 +1,5 @@
 // Service worker: האפליקציה עובדת גם בלי אינטרנט
-const VERSION = 'v14';
+const VERSION = 'v15';
 const SHELL = `shell-${VERSION}`;
 const TILES = 'tiles-v1';
 const ASSETS = [
@@ -27,6 +27,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   // מזג אוויר וחיפוש מיקום: תמיד מהרשת (האפליקציה שומרת עותק אחרון בעצמה)
   if (/open-meteo\.com|nominatim|frankfurter|er-api/.test(url.host)) return;
+  // תמונות של מוצרים מאתרים אחרים: לא נשמרות במטמון של האפליקציה, כדי שלא יתפסו מקום בטלפון
+  if (req.destination === 'image' && url.origin !== location.origin) return;
   // אריחי מפה: מהמטמון קודם, כדי שמה שכבר ראיתם יעבוד בלי רשת
   if (url.host.endsWith('tile.openstreetmap.org')) {
     e.respondWith(caches.open(TILES).then(async (c) => {

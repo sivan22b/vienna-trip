@@ -746,20 +746,28 @@ function mergeExpenses(list, mode) {
 }
 
 /* ---------- shopping list ---------- */
-// כל פריט הוא טקסט קצר בלבד: {id, text, note, done}. נשמר בטלפון ועובר בייצוא/ייבוא
+// כל פריט הוא טקסט קצר: {id, text, note, link, img, done}. קישור ותמונה נשמרים רק ככתובת, התמונה נטענת מהאינטרנט ולא נשמרת בטלפון
 const LS_SHOP = 'vienna.shopping.v1';
 let shopping = lsGet(LS_SHOP, []);
 let shopEditing = null, shopBulk = false;
 const saveShop = () => { lsSet(LS_SHOP, shopping); buildTabs(); };
 const shopId = () => 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-// "שוקולד מוצרט - לאמא" => טקסט + הערה
+const IMG_RE = /\.(?:jpe?g|png|webp|gif|avif)(?:[?#]|$)/i;
+const safeUrl = (u) => { try { const x = new URL(String(u || '').trim()); return /^https?:$/.test(x.protocol) ? x.href.slice(0, 1000) : ''; } catch { return ''; } };
+// "שוקולד מוצרט - לאמא https://..." => טקסט + הערה + קישור (כתובת של תמונה הופכת לתמונה)
 function parseShopLine(line) {
-  const t = line.replace(/^\s*(?:[-*•▪◦☐☑✓✔]|\d+[.)])\s*/, '').trim();
+  let t = line.replace(/^\s*(?:[-*•▪◦☐☑✓✔]|\d+[.)])\s*/, '').trim();
+  let link = '', img = '';
+  t = t.replace(/https?:\/\/\S+/g, (u) => { const v = safeUrl(u); if (IMG_RE.test(v) && !img) img = v; else if (!link) link = v; return ''; }).replace(/\s+[-–—]?\s*$/, '').trim();
   if (!t) return null;
   const m = /^(.+?)\s+[-–—]\s+(.+)$/.exec(t);
-  return m ? { text: m[1].trim(), note: m[2].trim() } : { text: t, note: '' };
+  return { ...(m ? { text: m[1].trim(), note: m[2].trim() } : { text: t, note: '' }), link, img };
 }
-function cleanShop(x) { return x && String(x.text || '').trim() ? { id: String(x.id || shopId()), text: String(x.text).trim().slice(0, 200), note: String(x.note || '').trim().slice(0, 200), done: !!x.done } : null; }
+function cleanShop(x) { return x && String(x.text || '').trim() ? { id: String(x.id || shopId()), text: String(x.text).trim().slice(0, 200), note: String(x.note || '').trim().slice(0, 200), link: safeUrl(x.link), img: safeUrl(x.img), done: !!x.done } : null; }
+function shopUrlFields(x) {
+  return `<input class="shop-in-link" type="url" inputmode="url" dir="ltr" value="${esc(x?.link || '')}" placeholder="קישור למוצר (לא חובה)" aria-label="קישור למוצר">
+    <input class="shop-in-img" type="url" inputmode="url" dir="ltr" value="${esc(x?.img || '')}" placeholder="קישור לתמונה (לא חובה)" aria-label="קישור לתמונה">`;
+}
 // פריטים שנוספו ל-data.json (shopping) נכנסים פעם אחת לכל טלפון
 function syncShopSeed(seed) {
   const list = (Array.isArray(seed.shopping) ? seed.shopping : []).map(cleanShop).filter(Boolean);
@@ -774,10 +782,12 @@ function shopRow(x) {
   if (x.id === shopEditing) return `<li class="shop-item editing" data-id="${x.id}">
     <input class="shop-ed-text" value="${esc(x.text)}" aria-label="מה לקנות">
     <input class="shop-ed-note" value="${esc(x.note)}" placeholder="איפה / למי (לא חובה)" aria-label="הערה">
+    ${shopUrlFields(x)}
     <div class="actions"><button class="btn small" data-act="save">שמירה</button><button class="btn quiet small" data-act="cancel">ביטול</button><button class="btn danger small" data-act="del">מחיקה</button></div></li>`;
   return `<li class="shop-item ${x.done ? 'done' : ''}" data-id="${x.id}">
     <button class="shop-chk" data-act="toggle" role="checkbox" aria-checked="${x.done}" aria-label="${x.done ? 'סימון שעוד לא נקנה' : 'סימון שנקנה'}"></button>
-    <button class="shop-txt" data-act="edit"><span>${esc(x.text)}</span>${x.note ? `<small>${esc(x.note)}</small>` : ''}</button></li>`;
+    <button class="shop-txt" data-act="edit"><span>${esc(x.text)}</span>${x.note ? `<small>${esc(x.note)}</small>` : ''}</button>
+    ${x.img || x.link ? `<span class="shop-media">${x.img ? `<a href="${esc(x.link || x.img)}" target="_blank" rel="noopener"><img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('a').classList.add('broken')"></a>` : `<a class="shop-link" href="${esc(x.link)}" target="_blank" rel="noopener" aria-label="פתיחת הקישור">↗</a>`}</span>` : ''}</li>`;
 }
 function renderShop() {
   const todo = shopping.filter((x) => !x.done), done = shopping.filter((x) => x.done);
@@ -788,9 +798,10 @@ function renderShop() {
       <p class="small">${shopping.length ? `${done.length} מתוך ${shopping.length} כבר נקנו` : 'הרשימה ריקה. מוסיפים פריט למטה, או מדביקים רשימה שלמה'}</p>
     </header>
     <form class="exp-form shop-form" id="shopForm" autocomplete="off">
-      ${shopBulk ? `<textarea id="shopBulk" rows="7" placeholder="פריט בכל שורה. אפשר להוסיף הערה אחרי מקף, למשל:&#10;שוקולד מוצרט - לאמא&#10;תבלין פפריקה - Naschmarkt"></textarea>` : `
+      ${shopBulk ? `<textarea id="shopBulk" rows="7" placeholder="פריט בכל שורה. אפשר להוסיף הערה אחרי מקף, למשל:&#10;שוקולד מוצרט - לאמא&#10;תבלין פפריקה - Naschmarkt&#10;אפשר גם להדביק קישור בסוף השורה"></textarea>` : `
       <input id="shopText" placeholder="מה לקנות? למשל קישוט לעץ" maxlength="200">
-      <input id="shopNote" placeholder="איפה / למי (לא חובה)" maxlength="200">`}
+      <input id="shopNote" placeholder="איפה / למי (לא חובה)" maxlength="200">
+      <details class="shop-more"><summary>קישור או תמונה</summary>${shopUrlFields(null)}</details>`}
       <div class="exp-row">
         <button type="button" class="link" id="shopMode">${shopBulk ? 'חזרה להוספת פריט בודד' : 'הדבקת רשימה שלמה'}</button>
         <div class="actions"><button class="btn" type="submit">${shopBulk ? 'הוספת כל השורות' : 'הוספה'}</button></div>
@@ -812,7 +823,8 @@ function bindShop() {
     } else {
       const text = $('#shopText').value.trim();
       if (!text) { $('#shopText').focus(); return; }
-      shopping.push({ id: shopId(), text, note: $('#shopNote').value.trim(), done: false });
+      const f = $('#shopForm');
+      shopping.push({ id: shopId(), text, note: $('#shopNote').value.trim(), link: safeUrl(f.querySelector('.shop-in-link').value), img: safeUrl(f.querySelector('.shop-in-img').value), done: false });
       saveShop(); renderShop(); $('#shopText').focus();
     }
   };
@@ -825,7 +837,8 @@ function bindShop() {
     else if (act === 'save') {
       const row = b.closest('.shop-item'), t = row.querySelector('.shop-ed-text').value.trim();
       if (!t) { toast('צריך לכתוב מה לקנות'); return; }
-      x.text = t; x.note = row.querySelector('.shop-ed-note').value.trim(); shopEditing = null; saveShop();
+      x.text = t; x.note = row.querySelector('.shop-ed-note').value.trim();
+      x.link = safeUrl(row.querySelector('.shop-in-link').value); x.img = safeUrl(row.querySelector('.shop-in-img').value); shopEditing = null; saveShop();
     } else if (act === 'del') {
       if (!b.dataset.confirm) { b.dataset.confirm = '1'; b.textContent = 'בטוח? לחצו שוב'; return; }
       shopping = shopping.filter((i) => i.id !== id); shopEditing = null; saveShop(); toast('הפריט נמחק');
@@ -847,7 +860,7 @@ function mergeShopping(list, mode) {
   const key = (x) => x.text.toLowerCase();
   for (const inc of clean) {
     const ex = shopping.find((x) => x.id === inc.id) || shopping.find((x) => key(x) === key(inc));
-    if (ex) { ex.text = inc.text; ex.note = inc.note || ex.note; ex.done = ex.done || inc.done; }
+    if (ex) { ex.text = inc.text; ex.note = inc.note || ex.note; ex.link = inc.link || ex.link || ''; ex.img = inc.img || ex.img || ''; ex.done = ex.done || inc.done; }
     else { shopping.push(inc); added++; }
   }
   saveShop(); return `רשימת קניות: נוספו ${added}`;
