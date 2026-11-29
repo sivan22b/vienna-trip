@@ -750,6 +750,25 @@ function mergeExpenses(list, mode) {
 const LS_SHOP = 'vienna.shopping.v1';
 let shopping = lsGet(LS_SHOP, []);
 let shopEditing = null, shopBulk = false;
+const WESTBAHNHOF = { name: 'Westbahnhof', lat: 48.1966, lng: 16.3378 };
+const shopFrom = () => meta.shopFrom || WESTBAHNHOF;
+function distKm(a, b) {
+  const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+const fmtKm = (d) => (d < 0.1 ? 'ממש כאן' : d < 0.95 ? `${Math.round(d * 10) * 100} מ׳` : `${d.toFixed(1)} ק״מ`);
+const numOrNull = (v) => (v === '' || v == null || isNaN(Number(v)) ? null : Number(v));
+function cleanStore(st) {
+  if (!st || !String(st.name || '').trim()) return null;
+  return { name: String(st.name).trim().slice(0, 120), address: String(st.address || '').trim().slice(0, 200), lat: numOrNull(st.lat), lng: numOrNull(st.lng), anywhere: !!st.anywhere };
+}
+// חיפוש כתובת בווינה (OpenStreetMap). מחזיר null אם לא נמצא, וזורק שגיאה אם אין רשת
+async function geoLookup(q) {
+  const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=at&q=' + encodeURIComponent(/wien|vienna/i.test(q) ? q : q + ', Wien'));
+  const j = await r.json();
+  return j[0] ? { lat: +(+j[0].lat).toFixed(5), lng: +(+j[0].lon).toFixed(5), label: j[0].display_name.split(',').slice(0, 2).join(',') } : null;
+}
 const saveShop = () => { lsSet(LS_SHOP, shopping); buildTabs(); };
 const shopId = () => 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const IMG_RE = /\.(?:jpe?g|png|webp|gif|avif)(?:[?#]|$)/i;
@@ -763,7 +782,7 @@ function parseShopLine(line) {
   const m = /^(.+?)\s+[-–—]\s+(.+)$/.exec(t);
   return { ...(m ? { text: m[1].trim(), note: m[2].trim() } : { text: t, note: '' }), link, img };
 }
-function cleanShop(x) { return x && String(x.text || '').trim() ? { id: String(x.id || shopId()), text: String(x.text).trim().slice(0, 200), note: String(x.note || '').trim().slice(0, 200), link: safeUrl(x.link), img: safeUrl(x.img), done: !!x.done } : null; }
+function cleanShop(x) { return x && String(x.text || '').trim() ? { id: String(x.id || shopId()), text: String(x.text).trim().slice(0, 200), note: String(x.note || '').trim().slice(0, 200), link: safeUrl(x.link), img: safeUrl(x.img), store: cleanStore(x.store), storeSet: !!x.storeSet, noteSet: !!x.noteSet, done: !!x.done } : null; }
 function shopUrlFields(x) {
   return `<input class="shop-in-link" type="url" inputmode="url" dir="ltr" value="${esc(x?.link || '')}" placeholder="קישור למוצר (לא חובה)" aria-label="קישור למוצר">
     <input class="shop-in-img" type="url" inputmode="url" dir="ltr" value="${esc(x?.img || '')}" placeholder="קישור לתמונה (לא חובה)" aria-label="קישור לתמונה">`;
@@ -775,7 +794,15 @@ function syncShopSeed(seed) {
   const have = new Set(shopping.map((x) => x.id));
   const fresh = list.filter((x) => !seen.has(x.id) && !have.has(x.id));
   meta.shopSeen = [...new Set([...seen, ...list.map((x) => x.id)])]; lsSet(LS_META, meta);
-  if (!fresh.length) return;
+  // חנות שנוספה בקובץ לפריט שכבר בטלפון: נכנסת רק אם לא בחרתם חנות בעצמכם
+  let filled = 0;
+  for (const sx of list) {
+    const ex = shopping.find((x) => x.id === sx.id);
+    if (!ex) continue;
+    if (sx.store && !ex.store && !ex.storeSet) { ex.store = sx.store; filled++; }
+    if (sx.note && sx.note !== ex.note && !ex.noteSet) { ex.note = sx.note; filled++; }
+  }
+  if (!fresh.length && !filled) return;
   shopping.push(...fresh); saveShop(); if (ui.tab === 'buy') renderShop();
 }
 function shopRow(x) {
@@ -783,11 +810,25 @@ function shopRow(x) {
     <input class="shop-ed-text" value="${esc(x.text)}" aria-label="מה לקנות">
     <input class="shop-ed-note" value="${esc(x.note)}" placeholder="איפה / למי (לא חובה)" aria-label="הערה">
     ${shopUrlFields(x)}
+    <input class="shop-ed-store" value="${esc(x.store?.name || '')}" placeholder="חנות (לא חובה)" aria-label="חנות">
+    <input class="shop-ed-addr" value="${esc(x.store?.address || '')}" placeholder="כתובת החנות, למשל Mariahilfer Straße 71" aria-label="כתובת החנות">
     <div class="actions"><button class="btn small" data-act="save">שמירה</button><button class="btn quiet small" data-act="cancel">ביטול</button><button class="btn danger small" data-act="del">מחיקה</button></div></li>`;
   return `<li class="shop-item ${x.done ? 'done' : ''}" data-id="${x.id}">
     <button class="shop-chk" data-act="toggle" role="checkbox" aria-checked="${x.done}" aria-label="${x.done ? 'סימון שעוד לא נקנה' : 'סימון שנקנה'}"></button>
     <button class="shop-txt" data-act="edit"><span>${esc(x.text)}</span>${x.note ? `<small>${esc(x.note)}</small>` : ''}</button>
     ${x.img || x.link ? `<span class="shop-media">${x.img ? `<a href="${esc(x.link || x.img)}" target="_blank" rel="noopener"><img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('a').classList.add('broken')"></a>` : `<a class="shop-link" href="${esc(x.link)}" target="_blank" rel="noopener" aria-label="פתיחת הקישור">↗</a>`}</span>` : ''}</li>`;
+}
+const mapsSearch = (st) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([st.name, st.address].filter(Boolean).join(', '))}`;
+// מקבצים לפי חנות: קודם "בכל מקום", אחר כך לפי מרחק, ובסוף חנויות בלי מיקום ומוצרים בלי חנות
+function shopGroups(list) {
+  const from = shopFrom(), map = new Map();
+  for (const x of list) {
+    const st = x.store, k = st ? (st.name + '|' + st.address).toLowerCase() : '';
+    if (!map.has(k)) map.set(k, { store: st, title: st ? st.name : 'בלי חנות', dist: st && st.lat != null && st.lng != null ? distKm(from, st) : null, items: [] });
+    map.get(k).items.push(x);
+  }
+  const rank = (g) => (!g.store ? 3 : g.store.anywhere ? 0 : g.dist == null ? 2 : 1);
+  return [...map.values()].sort((a, b) => rank(a) - rank(b) || (a.dist ?? 0) - (b.dist ?? 0) || a.title.localeCompare(b.title));
 }
 function renderShop() {
   const todo = shopping.filter((x) => !x.done), done = shopping.filter((x) => x.done);
@@ -807,7 +848,11 @@ function renderShop() {
         <div class="actions"><button class="btn" type="submit">${shopBulk ? 'הוספת כל השורות' : 'הוספה'}</button></div>
       </div>
     </form>
-    ${todo.length ? `<section class="shop-sec"><h3>לקנות</h3><ul class="shop-list">${todo.map(shopRow).join('')}</ul></section>` : ''}
+    ${todo.length ? `<p class="small shop-from">החנויות מסודרות לפי מרחק בקו אוויר מ-<b>${esc(shopFrom().name)}</b>. <button type="button" class="link" id="shopFromBtn">שינוי</button></p>
+      <div id="shopFromBox" class="exp-ratebox" hidden><input id="shopFromIn" placeholder="כתובת או תחנה, למשל Stephansplatz"><button type="button" class="btn small" id="shopFromGo">חיפוש</button>${meta.shopFrom ? '<button type="button" class="link" id="shopFromReset">חזרה ל-Westbahnhof</button>' : ''}</div>
+      ${shopGroups(todo).map((g) => `<section class="shop-sec shop-store"><h3><span class="shop-store-name">${esc(g.title)}</span>${g.dist != null ? `<span class="shop-dist">${fmtKm(g.dist)}</span>` : ''}</h3>
+        ${g.store && g.store.address ? `<p class="shop-addr"><a href="${mapsSearch(g.store)}" target="_blank" rel="noopener">${esc(g.store.address)} ↗</a></p>` : ''}
+        <ul class="shop-list">${g.items.map(shopRow).join('')}</ul></section>`).join('')}` : ''}
     ${done.length ? `<section class="shop-sec shop-done"><h3><span>נקנו</span><button class="link" id="shopClear">מחיקת מה שנקנה</button></h3><ul class="shop-list">${done.map(shopRow).join('')}</ul></section>` : ''}`;
   bindShop();
 }
@@ -837,14 +882,41 @@ function bindShop() {
     else if (act === 'save') {
       const row = b.closest('.shop-item'), t = row.querySelector('.shop-ed-text').value.trim();
       if (!t) { toast('צריך לכתוב מה לקנות'); return; }
-      x.text = t; x.note = row.querySelector('.shop-ed-note').value.trim();
-      x.link = safeUrl(row.querySelector('.shop-in-link').value); x.img = safeUrl(row.querySelector('.shop-in-img').value); shopEditing = null; saveShop();
+      const nn = row.querySelector('.shop-ed-note').value.trim(); if (nn !== x.note) x.noteSet = true;
+      x.text = t; x.note = nn;
+      x.link = safeUrl(row.querySelector('.shop-in-link').value); x.img = safeUrl(row.querySelector('.shop-in-img').value);
+      const sn = row.querySelector('.shop-ed-store').value.trim(), sa = row.querySelector('.shop-ed-addr').value.trim();
+      const old = x.store;
+      if (!sn) { if (old) x.storeSet = true; x.store = null; }
+      else if (!old || old.name !== sn || old.address !== sa) {
+        x.storeSet = true;
+        // אותה חנות כבר קיימת ברשימה? לוקחים ממנה את המיקום
+        const twin = shopping.find((o) => o.store && o.store.lat != null && o.store.name === sn && o.store.address === sa);
+        x.store = { name: sn, address: sa, lat: twin ? twin.store.lat : (old && old.address === sa ? old.lat : null), lng: twin ? twin.store.lng : (old && old.address === sa ? old.lng : null) };
+        if (x.store.lat == null && sa) {
+          const target = x.store;
+          geoLookup(sa).then((g) => { if (g) { target.lat = g.lat; target.lng = g.lng; saveShop(); if (ui.tab === 'buy' && !shopEditing) renderShop(); } else toast('לא מצאתי את הכתובת על המפה, אז אין לה מרחק'); }).catch(() => toast('אין אינטרנט: המרחק יחושב כשתערכו שוב עם חיבור'));
+        }
+      }
+      shopEditing = null; saveShop();
     } else if (act === 'del') {
       if (!b.dataset.confirm) { b.dataset.confirm = '1'; b.textContent = 'בטוח? לחצו שוב'; return; }
       shopping = shopping.filter((i) => i.id !== id); shopEditing = null; saveShop(); toast('הפריט נמחק');
     }
     renderShop();
   }));
+  const fb = $('#shopFromBtn');
+  if (fb) {
+    fb.onclick = () => { $('#shopFromBox').hidden = !$('#shopFromBox').hidden; $('#shopFromIn').focus(); };
+    const go = async () => {
+      const q = $('#shopFromIn').value.trim(); if (!q) return;
+      try { const g = await geoLookup(q); if (!g) { toast('לא נמצא. נסו כתובת מלאה יותר'); return; } meta.shopFrom = { name: q, lat: g.lat, lng: g.lng }; lsSet(LS_META, meta); renderShop(); toast(`המרחקים עכשיו מ-${q}`); }
+      catch { toast('צריך אינטרנט בשביל החיפוש'); }
+    };
+    $('#shopFromGo').onclick = go;
+    $('#shopFromIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+    const rs = $('#shopFromReset'); if (rs) rs.onclick = () => { delete meta.shopFrom; lsSet(LS_META, meta); renderShop(); };
+  }
   const clr = $('#shopClear');
   if (clr) clr.onclick = () => {
     if (!clr.dataset.confirm) { clr.dataset.confirm = '1'; clr.textContent = 'בטוח? לחצו שוב'; return; }
@@ -860,7 +932,7 @@ function mergeShopping(list, mode) {
   const key = (x) => x.text.toLowerCase();
   for (const inc of clean) {
     const ex = shopping.find((x) => x.id === inc.id) || shopping.find((x) => key(x) === key(inc));
-    if (ex) { ex.text = inc.text; ex.note = inc.note || ex.note; ex.link = inc.link || ex.link || ''; ex.img = inc.img || ex.img || ''; ex.done = ex.done || inc.done; }
+    if (ex) { ex.text = inc.text; ex.note = inc.note || ex.note; ex.link = inc.link || ex.link || ''; ex.img = inc.img || ex.img || ''; if (inc.store || inc.storeSet) { ex.store = inc.store; ex.storeSet = ex.storeSet || inc.storeSet; } ex.done = ex.done || inc.done; }
     else { shopping.push(inc); added++; }
   }
   saveShop(); return `רשימת קניות: נוספו ${added}`;

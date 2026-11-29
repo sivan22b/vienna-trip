@@ -1889,56 +1889,111 @@
       "id": "s1",
       "text": "תיק לונגשאמפ קטן או בינוני",
       "note": "Longchamp Le Pliage",
+      "store": {
+        "name": "Longchamp",
+        "address": "Graben 15, 1010 Wien",
+        "lat": 48.2088,
+        "lng": 16.3702
+      },
       "link": "https://www.longchamp.com/gb/en/le-pliage/005/le-pliage-by-size/005tai/le-pliage-s/005tai00s/"
     },
     {
       "id": "s2",
       "text": "שמן לשיער Absolut Repair",
-      "note": "L'Oréal Professionnel"
+      "note": "של L'Oréal Professionnel, לבדוק במלאי ואם אין אז במספרה",
+      "store": {
+        "name": "Douglas",
+        "address": "Mariahilfer Straße 107, 1060 Wien",
+        "lat": 48.1966,
+        "lng": 16.3436
+      }
     },
     {
       "id": "s3",
       "text": "סבון פצעונים",
       "note": "La Roche-Posay Effaclar",
+      "store": {
+        "name": "כל בית מרקחת (Apotheke)",
+        "address": "",
+        "lat": null,
+        "lng": null,
+        "anywhere": true
+      },
       "link": "https://www.larocheposay.gr/effaclar/effaclar-micro-peeling-purifying-gel-katharismou-proswpou"
     },
     {
       "id": "s4",
       "text": "סרום מקדם הגנה 50",
-      "note": "Kiehl's, מיתוג צהוב"
+      "note": "Kiehl's, מיתוג צהוב",
+      "store": {
+        "name": "Kiehl's",
+        "address": "Tuchlauben 23, 1010 Wien",
+        "lat": 48.2111,
+        "lng": 16.3702
+      }
     },
     {
       "id": "s5",
       "text": "מתיר קשרים",
-      "note": "L'Occitane",
+      "note": "של L'Occitane. החנות היחידה שמצאתי בווינה היא בקניון Donau Zentrum",
+      "store": {
+        "name": "L'Occitane",
+        "address": "Donau Zentrum, Wagramer Straße 94, 1220 Wien",
+        "lat": 48.2426,
+        "lng": 16.433
+      },
       "link": "https://gr.loccitane.com/products/aromachologie-volume-strength-leave-in-detangling-mist?variant=55368089469311"
     },
     {
       "id": "s6",
       "text": "תכשיר לפני חפיפה",
       "note": "L'Occitane",
+      "store": {
+        "name": "L'Occitane",
+        "address": "Donau Zentrum, Wagramer Straße 94, 1220 Wien",
+        "lat": 48.2426,
+        "lng": 16.433
+      },
       "link": "https://at.loccitane.com/products/mizellen-pre-shampoo"
     },
     {
       "id": "s7",
       "text": "נעלי Dropset 4",
       "note": "Adidas, מידה 37⅓",
+      "store": {
+        "name": "adidas Brand Center",
+        "address": "Mariahilfer Straße 71, 1060 Wien",
+        "lat": 48.1983,
+        "lng": 16.3512
+      },
       "link": "https://www.adidas.de/en/search?q=Dropset+4+power"
     },
     {
       "id": "s8",
       "text": "יוניקלו: חזיות, פיג׳מה ארוכה, חליפות פנאי",
-      "note": "חוץ ממה שתכננתי"
+      "note": "חוץ ממה שתכננתי. אין סניף יוניקלו בווינה (לפי פברואר 2026)"
     },
     {
       "id": "s9",
       "text": "קרם גוף",
-      "note": "Aesop / Loewe"
+      "note": "של Aesop או Loewe, ול-Loewe יש חנות ב-Kohlmarkt 8-10",
+      "store": {
+        "name": "Aesop",
+        "address": "Neubaugasse 21, 1070 Wien",
+        "lat": 48.2006,
+        "lng": 16.3493
+      }
     },
     {
       "id": "s10",
       "text": "נעלי סירה Miu Miu?",
       "note": "Miu Miu",
+      "store": {
+        "name": "Miu Miu",
+        "address": "Tuchlauben 7, 1010 Wien",
+        "lat": 48.2099,
+        "lng": 16.3695
+      },
       "link": "https://www.farfetch.com/uk/shopping/women/miu-miu-bleached-leather-deck-shoes-item-36059008.aspx"
     },
     {
@@ -1949,16 +2004,28 @@
     },
     {
       "id": "s12",
-      "text": "חולצות אלגנטיות!"
+      "text": "חולצות אלגנטיות!",
+      "store": {
+        "name": "& Other Stories",
+        "address": "Kärntner Straße 7, 1010 Wien",
+        "lat": 48.2071,
+        "lng": 16.3713
+      }
     },
     {
       "id": "s13",
-      "text": "גומיות יפות לשיער + מטפחות"
+      "text": "גומיות יפות לשיער + מטפחות",
+      "store": {
+        "name": "& Other Stories",
+        "address": "Kärntner Straße 7, 1010 Wien",
+        "lat": 48.2071,
+        "lng": 16.3713
+      }
     },
     {
       "id": "s14",
       "text": "קרם הגנה כתום",
-      "note": "Purito"
+      "note": "של Purito. לא מצאתי חנות בווינה, כנראה רק באונליין"
     },
     {
       "id": "s15",
@@ -1967,17 +2034,35 @@
     {
       "id": "s16",
       "text": "חגורה",
-      "note": "Bottega Veneta"
+      "note": "Bottega Veneta",
+      "store": {
+        "name": "Bottega Veneta",
+        "address": "Tuchlauben 5, 1010 Wien",
+        "lat": 48.2097,
+        "lng": 16.3696
+      }
     },
     {
       "id": "s17",
       "text": "נעלי בלרינה שחורות",
-      "note": "H&M"
+      "note": "H&M",
+      "store": {
+        "name": "H&M",
+        "address": "Mariahilfer Straße 78-80, 1070 Wien",
+        "lat": 48.198,
+        "lng": 16.349
+      }
     },
     {
       "id": "s18",
       "text": "קרם BB",
-      "note": "Erborian"
+      "note": "Erborian",
+      "store": {
+        "name": "Douglas",
+        "address": "Mariahilfer Straße 107, 1060 Wien",
+        "lat": 48.1966,
+        "lng": 16.3436
+      }
     }
   ]
 }

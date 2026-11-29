@@ -332,3 +332,10 @@ html,body{overflow-x:hidden}
 .shop-more[open]{display:grid; gap:8px}
 .shop-more input,.shop-item.editing input[type=url]{direction:ltr; text-align:left}
 .shop-more input:placeholder-shown,.shop-item.editing input[type=url]:placeholder-shown{direction:rtl; text-align:right}
+
+.shop-from{margin:16px 0 0}
+.shop-store h3{align-items:baseline}
+.shop-store-name{font-size:26px}
+.shop-dist{font-family:var(--body); font-size:14px; font-weight:600; color:var(--red); white-space:nowrap}
+.shop-addr{margin:2px 0 2px; font-size:13px}
+.shop-addr a{color:var(--muted); text-decoration:none; direction:ltr; unicode-bidi:isolate}
