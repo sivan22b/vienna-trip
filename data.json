@@ -1883,5 +1883,101 @@
   ],
   "removed_ids": [
     57
+  ],
+  "shopping": [
+    {
+      "id": "s1",
+      "text": "תיק לונגשאמפ קטן או בינוני",
+      "note": "Longchamp Le Pliage",
+      "link": "https://www.longchamp.com/gb/en/le-pliage/005/le-pliage-by-size/005tai/le-pliage-s/005tai00s/"
+    },
+    {
+      "id": "s2",
+      "text": "שמן לשיער Absolut Repair",
+      "note": "L'Oréal Professionnel"
+    },
+    {
+      "id": "s3",
+      "text": "סבון פצעונים",
+      "note": "La Roche-Posay Effaclar",
+      "link": "https://www.larocheposay.gr/effaclar/effaclar-micro-peeling-purifying-gel-katharismou-proswpou"
+    },
+    {
+      "id": "s4",
+      "text": "סרום מקדם הגנה 50",
+      "note": "Kiehl's, מיתוג צהוב"
+    },
+    {
+      "id": "s5",
+      "text": "מתיר קשרים",
+      "note": "L'Occitane",
+      "link": "https://gr.loccitane.com/products/aromachologie-volume-strength-leave-in-detangling-mist?variant=55368089469311"
+    },
+    {
+      "id": "s6",
+      "text": "תכשיר לפני חפיפה",
+      "note": "L'Occitane",
+      "link": "https://at.loccitane.com/products/mizellen-pre-shampoo"
+    },
+    {
+      "id": "s7",
+      "text": "נעלי Dropset 4",
+      "note": "Adidas, מידה 37⅓",
+      "link": "https://www.adidas.de/en/search?q=Dropset+4+power"
+    },
+    {
+      "id": "s8",
+      "text": "יוניקלו: חזיות, פיג׳מה ארוכה, חליפות פנאי",
+      "note": "חוץ ממה שתכננתי"
+    },
+    {
+      "id": "s9",
+      "text": "קרם גוף",
+      "note": "Aesop / Loewe"
+    },
+    {
+      "id": "s10",
+      "text": "נעלי סירה Miu Miu?",
+      "note": "Miu Miu",
+      "link": "https://www.farfetch.com/uk/shopping/women/miu-miu-bleached-leather-deck-shoes-item-36059008.aspx"
+    },
+    {
+      "id": "s11",
+      "text": "מייק אפ שרלוט / שאנל",
+      "note": "ליסה",
+      "done": true
+    },
+    {
+      "id": "s12",
+      "text": "חולצות אלגנטיות!"
+    },
+    {
+      "id": "s13",
+      "text": "גומיות יפות לשיער + מטפחות"
+    },
+    {
+      "id": "s14",
+      "text": "קרם הגנה כתום",
+      "note": "Purito"
+    },
+    {
+      "id": "s15",
+      "text": "תיק גב נאה"
+    },
+    {
+      "id": "s16",
+      "text": "חגורה",
+      "note": "Bottega Veneta"
+    },
+    {
+      "id": "s17",
+      "text": "נעלי בלרינה שחורות",
+      "note": "H&M"
+    },
+    {
+      "id": "s18",
+      "text": "קרם BB",
+      "note": "Erborian"
+    }
   ]
 }
