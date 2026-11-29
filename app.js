@@ -76,7 +76,7 @@ function maxId(list) { return list.reduce((m, p) => Math.max(m, Number(p.id) || 
 // מקומות חדשים שנוספו ל-data.json אחרי ההתקנה מתווספים אוטומטית, בלי לגעת בשינויים שלכם
 async function syncSeed() {
   let seed; try { seed = await loadSeed(); } catch { return; }
-  syncShopSeed(seed);
+  syncShopSeed(seed); setHotelSeed(seed);
   if (seed.trip) state.trip = { ...state.trip, ...seed.trip };
   const removed = new Set(seed.removed_ids || []);
   const before = state.places.length;
@@ -101,7 +101,7 @@ async function init() {
   const saved = lsGet(LS_PLACES, null);
   if (saved && Array.isArray(saved.places)) applyData(saved);
   else {
-    try { const seed = await loadSeed(); applyData(seed); meta.seedMax = maxId(seed.places); lsSet(LS_META, meta); savePlaces(); syncShopSeed(seed); }
+    try { const seed = await loadSeed(); applyData(seed); meta.seedMax = maxId(seed.places); lsSet(LS_META, meta); savePlaces(); syncShopSeed(seed); setHotelSeed(seed); }
     catch { toast('לא הצלחתי לטעון את הרשימה. נסו שוב כשיש אינטרנט'); }
   }
   buildTabs(); buildCatSelect(); bindUi(); countdown();
@@ -140,6 +140,7 @@ function tabsDef() {
     { id: 'map', label: 'מפה', icon: '🗺️' },
     { id: 'weather', label: 'מזג אוויר', icon: '❄️' },
     { id: 'buy', label: 'רשימת קניות', icon: '🧾' },
+    { id: 'hotel', label: 'המלון בהרים', icon: '🏔️' },
   ];
 }
 function buildTabs() {
@@ -162,16 +163,18 @@ function showTab(id) {
   if (id !== 'expenses' && !tabsDef().some((t) => t.id === id)) id = 'all';
   ui.tab = id; saveUi(); markTab();
   $('#btnExpenses').classList.toggle('on', id === 'expenses'); $('#btnExpenses').setAttribute('aria-pressed', id === 'expenses');
-  $('#view-list').hidden = ['map', 'weather', 'expenses', 'buy'].includes(id);
+  $('#view-list').hidden = ['map', 'weather', 'expenses', 'buy', 'hotel'].includes(id);
   $('#view-map').hidden = id !== 'map';
   $('#view-weather').hidden = id !== 'weather';
   $('#view-expenses').hidden = id !== 'expenses';
   $('#view-buy').hidden = id !== 'buy';
-  $('#btnAdd').hidden = ['map', 'weather', 'expenses', 'buy'].includes(id);
+  $('#view-hotel').hidden = id !== 'hotel';
+  $('#btnAdd').hidden = ['map', 'weather', 'expenses', 'buy', 'hotel'].includes(id);
   if (id === 'map') showMap();
   else if (id === 'weather') showWeather();
   else if (id === 'expenses') showExpenses();
   else if (id === 'buy') renderShop();
+  else if (id === 'hotel') renderHotel();
   else renderList();
   window.scrollTo({ top: 0 });
 }
@@ -290,7 +293,7 @@ async function geocodeAddress() {
   }
   $('#geoMsg').textContent = 'לא נמצא. אפשר להעתיק קואורדינטות מ-Google Maps (לחיצה ארוכה על המקום)';
 }
-function refreshView() { if (ui.tab === 'map') showMap(); else if (ui.tab === 'expenses') showExpenses(); else if (ui.tab === 'buy') renderShop(); else if (ui.tab !== 'weather') renderList(); }
+function refreshView() { if (ui.tab === 'map') showMap(); else if (ui.tab === 'expenses') showExpenses(); else if (ui.tab === 'buy') renderShop(); else if (ui.tab === 'hotel') renderHotel(); else if (ui.tab !== 'weather') renderList(); }
 
 /* ---------- map ---------- */
 let map, markerLayer, markersDirty = true, focusOnMap = null;
@@ -500,7 +503,7 @@ async function searchMtn() {
 
 /* ---------- export / import ---------- */
 async function exportData() {
-  const payload = { app: 'vienna-xmas', exported_at: new Date().toISOString(), trip: state.trip, categories: state.categories, places: state.places, expenses, shopping, payers: meta.payers || null };
+  const payload = { app: 'vienna-xmas', exported_at: new Date().toISOString(), trip: state.trip, categories: state.categories, places: state.places, expenses, shopping, hotel: hotelMine, payers: meta.payers || null };
   const name = `vienna-places-${todayStr()}.json`;
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const file = new File([blob], name, { type: 'application/json' });
@@ -518,7 +521,7 @@ function readImport(file) {
       const j = JSON.parse(fr.result); const places = Array.isArray(j) ? j : (j.places || []);
       const exps = Array.isArray(j.expenses) ? j.expenses : [];
       const shop = Array.isArray(j.shopping) ? j.shopping : [];
-      if (!Array.isArray(places) || (!places.length && !exps.length && !shop.length)) throw 0;
+      if (!Array.isArray(places) || (!places.length && !exps.length && !shop.length && !j.hotel)) throw 0;
       pendingImport = { ...j, places: places.map(normalize).filter((p) => p.name), expenses: exps, shopping: shop };
       $('#importChoice').hidden = false; $('#importMsg').textContent = `בקובץ ${pendingImport.places.length} מקומות, ${exps.length} הוצאות ו-${shop.length} פריטים ברשימת הקניות`;
     } catch { $('#importMsg').textContent = 'הקובץ לא תקין'; }
@@ -531,6 +534,7 @@ function doImport(mode) {
   if (Array.isArray(pendingImport.payers) && pendingImport.payers.length === 2 && !meta.payers) { meta.payers = pendingImport.payers; lsSet(LS_META, meta); }
   const expMsg = mergeExpenses(pendingImport.expenses || [], mode);
   const shopMsg = mergeShopping(pendingImport.shopping || [], mode);
+  mergeHotel(pendingImport.hotel);
   if (mode === 'replace' && !pendingImport.places.length) { /* קובץ של הוצאות בלבד: לא נוגעים במקומות */ }
   else if (mode === 'replace') {
     applyData({ trip: pendingImport.trip, categories: pendingImport.categories, places: pendingImport.places });
@@ -864,6 +868,74 @@ function mergeShopping(list, mode) {
     else { shopping.push(inc); added++; }
   }
   saveShop(); return `רשימת קניות: נוספו ${added}`;
+}
+
+/* ---------- the mountain hotel ---------- */
+// המתקנים והפעילויות מגיעים מ-data.json (hotel). בטלפון נשמרים רק הסימונים "עשינו" ופריטים שהוספתם בעצמכם
+const LS_HOTEL = 'vienna.hotel.v1';
+let hotelSeed = lsGet('vienna.hotelSeed.v1', null);
+let hotelMine = lsGet(LS_HOTEL, { done: [], own: [] });
+const saveHotel = () => lsSet(LS_HOTEL, hotelMine);
+function setHotelSeed(seed) {
+  if (!seed || !seed.hotel) return;
+  hotelSeed = seed.hotel; lsSet('vienna.hotelSeed.v1', hotelSeed);
+  if (ui.tab === 'hotel') renderHotel();
+}
+function hotelRow(x, own) {
+  const done = own ? x.done : hotelMine.done.includes(x.id);
+  return `<li class="shop-item ${done ? 'done' : ''}" data-id="${esc(x.id)}" data-own="${own ? 1 : ''}">
+    <button class="shop-chk" data-act="toggle" role="checkbox" aria-checked="${done}" aria-label="${done ? 'סימון שעוד לא עשינו' : 'סימון שעשינו'}"></button>
+    <div class="shop-txt hotel-txt"><span>${esc(x.text)}</span>${x.note ? `<small>${esc(x.note)}</small>` : ''}</div>
+    <span class="shop-media">${x.link ? `<a class="shop-link" href="${esc(x.link)}" target="_blank" rel="noopener" aria-label="פרטים באתר המלון">↗</a>` : ''}${own ? `<button class="link hotel-del" data-act="del" aria-label="מחיקה">✕</button>` : ''}</span></li>`;
+}
+function renderHotel() {
+  const h = hotelSeed || {}, items = Array.isArray(h.items) ? h.items : [];
+  const groups = [];
+  items.forEach((x) => { let g = groups.find((g) => g.t === (x.group || 'כללי')); if (!g) groups.push(g = { t: x.group || 'כללי', l: [] }); g.l.push(x); });
+  const total = items.length + hotelMine.own.length, done = hotelMine.done.filter((id) => items.some((x) => x.id === id)).length + hotelMine.own.filter((x) => x.done).length;
+  $('#hotel').innerHTML = `
+    <header class="exp-top">
+      <h2>${esc(h.name || 'המלון בהרים')}</h2>
+      ${total ? `<div class="exp-total"><b dir="ltr" class="num">${done}/${total}</b><span>עשינו</span></div>` : ''}
+      <p class="small">${esc(h.note || '24 עד 26 בדצמבר. כל מה שיש במלון, כדי שלא נשכח')}${h.url ? ` · <a href="${esc(h.url)}" target="_blank" rel="noopener">לאתר המלון ↗</a>` : ''}</p>
+    </header>
+    ${items.length ? '' : '<p class="small">עוד אין כאן מתקנים מהאתר של המלון. אפשר להוסיף דברים בעצמכם למטה.</p>'}
+    ${groups.map((g) => `<section class="shop-sec"><h3>${esc(g.t)}</h3><ul class="shop-list">${g.l.map((x) => hotelRow(x, false)).join('')}</ul></section>`).join('')}
+    <section class="shop-sec"><h3>שלנו</h3>
+      ${hotelMine.own.length ? `<ul class="shop-list">${hotelMine.own.map((x) => hotelRow(x, true)).join('')}</ul>` : ''}
+      <form class="exp-form shop-form" id="hotelForm" autocomplete="off">
+        <input id="hotelText" placeholder="עוד משהו שרוצים לזכור? למשל עיסוי זוגי" maxlength="200">
+        <input id="hotelNote" placeholder="הערה (לא חובה)" maxlength="200">
+        <div class="exp-row"><span></span><div class="actions"><button class="btn" type="submit">הוספה</button></div></div>
+      </form>
+    </section>`;
+  $('#hotelForm').onsubmit = (ev) => {
+    ev.preventDefault();
+    const text = $('#hotelText').value.trim(); if (!text) { $('#hotelText').focus(); return; }
+    hotelMine.own.push({ id: 'h' + Date.now().toString(36), text, note: $('#hotelNote').value.trim(), link: '', done: false });
+    saveHotel(); renderHotel(); $('#hotelText').focus();
+  };
+  $('#hotel').querySelectorAll('.shop-item [data-act]').forEach((b) => (b.onclick = () => {
+    const li = b.closest('.shop-item'), id = li.dataset.id, own = !!li.dataset.own;
+    if (b.dataset.act === 'del') {
+      if (!b.dataset.confirm) { b.dataset.confirm = '1'; b.textContent = 'בטוח?'; return; }
+      hotelMine.own = hotelMine.own.filter((x) => x.id !== id);
+    } else if (own) { const x = hotelMine.own.find((x) => x.id === id); if (x) x.done = !x.done; }
+    else hotelMine.done = hotelMine.done.includes(id) ? hotelMine.done.filter((d) => d !== id) : [...hotelMine.done, id];
+    saveHotel(); renderHotel();
+  }));
+}
+function mergeHotel(h) {
+  if (!h || typeof h !== 'object') return;
+  const done = Array.isArray(h.done) ? h.done.map(String) : [];
+  hotelMine.done = [...new Set([...hotelMine.done, ...done])];
+  for (const x of Array.isArray(h.own) ? h.own : []) {
+    if (!x || !String(x.text || '').trim()) continue;
+    const ex = hotelMine.own.find((o) => o.id === x.id);
+    const c = { id: String(x.id || 'h' + Date.now().toString(36)), text: String(x.text).trim().slice(0, 200), note: String(x.note || '').slice(0, 200), link: safeUrl(x.link), done: !!x.done };
+    if (ex) { ex.done = ex.done || c.done; ex.text = c.text; ex.note = c.note; } else hotelMine.own.push(c);
+  }
+  saveHotel();
 }
 
 init();
