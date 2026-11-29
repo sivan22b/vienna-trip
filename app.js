@@ -850,7 +850,7 @@ function renderShop() {
     </form>
     ${todo.length ? `<p class="small shop-from">החנויות מסודרות לפי מרחק בקו אוויר מ-<b>${esc(shopFrom().name)}</b>. <button type="button" class="link" id="shopFromBtn">שינוי</button></p>
       <div id="shopFromBox" class="exp-ratebox" hidden><input id="shopFromIn" placeholder="כתובת או תחנה, למשל Stephansplatz"><button type="button" class="btn small" id="shopFromGo">חיפוש</button>${meta.shopFrom ? '<button type="button" class="link" id="shopFromReset">חזרה ל-Westbahnhof</button>' : ''}</div>
-      ${shopGroups(todo).map((g) => `<section class="shop-sec shop-store"><h3><span class="shop-store-name">${esc(g.title)}</span>${g.dist != null ? `<span class="shop-dist">${fmtKm(g.dist)}</span>` : ''}</h3>
+      ${shopGroups(todo).map((g) => `<section class="shop-sec shop-store"><h3><span class="shop-store-name" dir="auto">${esc(g.title)}</span>${g.dist != null ? `<span class="shop-dist">${fmtKm(g.dist)}</span>` : ''}</h3>
         ${g.store && g.store.address ? `<p class="shop-addr"><a href="${mapsSearch(g.store)}" target="_blank" rel="noopener">${esc(g.store.address)} ↗</a></p>` : ''}
         <ul class="shop-list">${g.items.map(shopRow).join('')}</ul></section>`).join('')}` : ''}
     ${done.length ? `<section class="shop-sec shop-done"><h3><span>נקנו</span><button class="link" id="shopClear">מחיקת מה שנקנה</button></h3><ul class="shop-list">${done.map(shopRow).join('')}</ul></section>` : ''}`;
