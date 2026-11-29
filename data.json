@@ -1979,5 +1979,153 @@
       "text": "קרם BB",
       "note": "Erborian"
     }
-  ]
+  ],
+  "hotel": {
+    "name": "ZillergrundRock",
+    "url": "https://www.zillergrund.at/de/index.html",
+    "note": "24 עד 26 בדצמבר, מאירהופן, צילרטל. השעות והמחירים מאתר המלון, כדאי לוודא בקבלה (8:00-22:00)",
+    "items": [
+      {
+        "id": "h-sky",
+        "group": "ספא ובריכות",
+        "text": "בריכת אינפיניטי בחוץ על הגג (Sky Pool)",
+        "note": "20 מטר, מים 32-34°, נוף להרים. 8:00-20:00",
+        "link": "https://www.zillergrund.at/de/wellnesshotel-zillertal/best-spa-uebersicht.html"
+      },
+      {
+        "id": "h-skysauna",
+        "group": "ספא ובריכות",
+        "text": "סאונת פנורמה ב-Sky Spa + מרפסת התצפית Cloud7",
+        "note": "סאונה 10:30-19:30",
+        "link": "https://www.zillergrund.at/de/wellnesshotel-zillertal/best-spa-uebersicht.html"
+      },
+      {
+        "id": "h-zillerpool",
+        "group": "ספא ובריכות",
+        "text": "בריכה מקורה עם מי מעיין (Zillerpool)",
+        "note": "7:30-22:00",
+        "link": "https://www.zillergrund.at/de/wellnesshotel-zillertal/best-spa-uebersicht.html"
+      },
+      {
+        "id": "h-nature",
+        "group": "ספא ובריכות",
+        "text": "Nature Garden Spa: חמש סאונות וחדרי אדים",
+        "note": "מגיל 16, בלי בגדי ים. סאונות 13:00-19:30, ובמזג אוויר רע מ-12:00",
+        "link": "https://www.zillergrund.at/de/wellnesshotel-zillertal/best-spa-uebersicht.html"
+      },
+      {
+        "id": "h-waterbed",
+        "group": "ספא ובריכות",
+        "text": "טרקלין מיטות מים מעץ צירבה + בריכה טבעית בגינה",
+        "link": "https://www.zillergrund.at/de/wellnesshotel-zillertal/best-spa-uebersicht.html"
+      },
+      {
+        "id": "h-kneipp",
+        "group": "ספא ובריכות",
+        "text": "מסלול קנייפ (מים חמים וקרים לרגליים)",
+        "link": "https://www.zillergrund.at/de/wellnesshotel-zillertal/best-spa-uebersicht.html"
+      },
+      {
+        "id": "h-spanight",
+        "group": "ספא ובריכות",
+        "text": "ספא נייט: ביום שלישי הספא פתוח עד 22:00",
+        "note": "לא יוצא בימים שלכם (24-26 הם חמישי-שבת), אלא אם המלון משנה בחג",
+        "link": "https://www.zillergrund.at/de/wellnesshotel-zillertal/best-spa-uebersicht.html"
+      },
+      {
+        "id": "h-massage",
+        "group": "ספא ובריכות",
+        "text": "עיסוי",
+        "note": "25 דק' מ-44€, 50 דק' מ-89€. כדאי להזמין מראש",
+        "link": "https://www.zillergrund.at/de/wellnesshotel-zillertal/best-spa-uebersicht.html"
+      },
+      {
+        "id": "h-robe",
+        "group": "ספא ובריכות",
+        "text": "חלוק מחכה בחדר. כפכפים 7€, אפשר להביא מהבית",
+        "link": "https://www.zillergrund.at/de/wellnesshotel-zillertal/best-spa-uebersicht.html"
+      },
+      {
+        "id": "h-snowshoe",
+        "group": "פעילויות בחורף",
+        "text": "הליכה מודרכת בנעלי שלג",
+        "note": "חלק מתוכנית הפעילויות החינמית של המלון",
+        "link": "https://www.zillergrund.at/de/aktivurlaub/skihotel-zillertal.html"
+      },
+      {
+        "id": "h-program",
+        "group": "פעילויות בחורף",
+        "text": "תוכנית פעילויות חינמית: יוגה, טיולים מודרכים וטיפים מקומיים",
+        "note": "לבדוק בקבלה מה יש בימים שלכם",
+        "link": "https://www.zillergrund.at/de/index.html"
+      },
+      {
+        "id": "h-yoga",
+        "group": "פעילויות בחורף",
+        "text": "חדר יוגה וכושר עם נוף (Sky Spa)",
+        "note": "חדר כושר 8:00-20:00, חינם",
+        "link": "https://www.zillergrund.at/de/wellnesshotel-zillertal/best-spa-uebersicht.html"
+      },
+      {
+        "id": "h-shuttle",
+        "group": "פעילויות בחורף",
+        "text": "שאטל חינם למאירהופן ולסקי",
+        "note": "מהמלון מ-8:15 כל חצי שעה עד 11:00. חזרה מ-Spar מאירהופן מ-14:10",
+        "link": "https://www.zillergrund.at/de/aktivurlaub/skihotel-zillertal.html"
+      },
+      {
+        "id": "h-winter",
+        "group": "פעילויות בחורף",
+        "text": "בסביבה: מגלשת מזחלות, החלקה על הקרח, טיולי חורף ושמורת Zillergrund",
+        "link": "https://www.zillergrund.at/de/aktivurlaub/skihotel-zillertal.html"
+      },
+      {
+        "id": "h-breakfast",
+        "group": "אוכל ושתייה",
+        "text": "ארוחת בוקר",
+        "note": "7:30-10:30",
+        "link": "https://www.zillergrund.at/de/kulinarik/gourmetpension-plus.html"
+      },
+      {
+        "id": "h-lunch",
+        "group": "אוכל ושתייה",
+        "text": "ארוחת צהריים קלה + עוגות מהקונדיטוריה של המלון",
+        "note": "חם 14:00-16:00, קר עד 16:30. כלול במחיר",
+        "link": "https://www.zillergrund.at/de/kulinarik/gourmetpension-plus.html"
+      },
+      {
+        "id": "h-dinner",
+        "group": "אוכל ושתייה",
+        "text": "ארוחת ערב של 6 מנות",
+        "note": "מתיישבים בין 18:00 ל-20:00. כלול במחיר",
+        "link": "https://www.zillergrund.at/de/kulinarik/gourmetpension-plus.html"
+      },
+      {
+        "id": "h-juice",
+        "group": "אוכל ושתייה",
+        "text": "בר מיצים ושתייה קלה חינם עד 17:00",
+        "note": "שאר המשקאות בתשלום",
+        "link": "https://www.zillergrund.at/de/kulinarik/gourmetpension-plus.html"
+      },
+      {
+        "id": "h-rocky7",
+        "group": "אוכל ושתייה",
+        "text": "מסעדת השף RockySeven (3 כובעי גו-מיו)",
+        "note": "13 מנות בימי שישי ב-18:00, 120€ לאורחים. להזמין עד חמישי 12:00. אם פתוח בחג, זה יוצא ב-25.12",
+        "link": "https://www.zillergrund.at/de/kulinarik/restaurant-rocky7.html"
+      },
+      {
+        "id": "h-bar",
+        "group": "אוכל ושתייה",
+        "text": "Frieda's Bar: קוקטיילים ויין, מוזיקה חיה פעם בשבוע",
+        "link": "https://www.zillergrund.at/de/kulinarik/gourmetpension-plus.html"
+      },
+      {
+        "id": "h-wine",
+        "group": "אוכל ושתייה",
+        "text": "טעימת יין שבועית עם בעל המלון (Kleine Weinreise)",
+        "link": "https://www.zillergrund.at/de/kulinarik/gourmetpension-plus.html"
+      }
+    ]
+  }
 }
