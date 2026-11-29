@@ -63,9 +63,9 @@ h1 span{font-size:30px; font-weight:400; color:var(--gold); line-height:1}
 .tab.on sup{color:rgba(243,234,211,.7)}
 .tab.on .sq{box-shadow:0 0 0 1.5px var(--cream)}
 .tab.on .heart{color:var(--cream)}
-.tab-map,.tab-weather,.tab-buy{color:var(--red)}
+.tab-map,.tab-weather,.tab-buy,.tab-hotel{color:var(--red)}
 .tab-map{margin-inline-start:8px; border-inline-start:1px solid var(--rule); border-radius:0}
-.tab-map.on,.tab-weather.on,.tab-buy.on,.tab-expenses.on{background:var(--red); color:var(--cream); border-radius:var(--r)}
+.tab-map.on,.tab-weather.on,.tab-buy.on,.tab-hotel.on,.tab-expenses.on{background:var(--red); color:var(--cream); border-radius:var(--r)}
 
 .sq{display:inline-block; width:11px; height:11px; flex:0 0 11px; background:var(--c)}
 .sq.hollow{background:transparent; box-shadow:inset 0 0 0 2.5px var(--c)}
@@ -332,3 +332,9 @@ html,body{overflow-x:hidden}
 .shop-more[open]{display:grid; gap:8px}
 .shop-more input,.shop-item.editing input[type=url]{direction:ltr; text-align:left}
 .shop-more input:placeholder-shown,.shop-item.editing input[type=url]:placeholder-shown{direction:rtl; text-align:right}
+
+/* המלון בהרים */
+.hotel-txt{cursor:default}
+#hotel .shop-media{display:flex; gap:6px; align-items:center}
+.hotel-del{color:var(--muted); font-size:14px; padding:6px}
+#hotel .exp-top a{color:var(--red)}
