@@ -76,6 +76,7 @@ function maxId(list) { return list.reduce((m, p) => Math.max(m, Number(p.id) || 
 // מקומות חדשים שנוספו ל-data.json אחרי ההתקנה מתווספים אוטומטית, בלי לגעת בשינויים שלכם
 async function syncSeed() {
   let seed; try { seed = await loadSeed(); } catch { return; }
+  syncShopSeed(seed);
   if (seed.trip) state.trip = { ...state.trip, ...seed.trip };
   const removed = new Set(seed.removed_ids || []);
   const before = state.places.length;
@@ -100,7 +101,7 @@ async function init() {
   const saved = lsGet(LS_PLACES, null);
   if (saved && Array.isArray(saved.places)) applyData(saved);
   else {
-    try { const seed = await loadSeed(); applyData(seed); meta.seedMax = maxId(seed.places); lsSet(LS_META, meta); savePlaces(); }
+    try { const seed = await loadSeed(); applyData(seed); meta.seedMax = maxId(seed.places); lsSet(LS_META, meta); savePlaces(); syncShopSeed(seed); }
     catch { toast('לא הצלחתי לטעון את הרשימה. נסו שוב כשיש אינטרנט'); }
   }
   buildTabs(); buildCatSelect(); bindUi(); countdown();
@@ -138,13 +139,15 @@ function tabsDef() {
     ...CAT_ORDER.map((c) => ({ id: c, label: CAT_SHORT[c] || state.categories[c] || CAT_DEFAULT[c], icon: CAT_ICON[c] })),
     { id: 'map', label: 'מפה', icon: '🗺️' },
     { id: 'weather', label: 'מזג אוויר', icon: '❄️' },
+    { id: 'buy', label: 'רשימת קניות', icon: '🧾' },
   ];
 }
 function buildTabs() {
   $('#tabs').innerHTML = tabsDef().map((t) => {
     const n = CAT_ORDER.includes(t.id) ? state.places.filter((p) => p.category === t.id).length : t.id === 'fav' ? state.places.filter((p) => p.favorite).length : '';
     const mark = CAT_ORDER.includes(t.id) ? sq(t.id) : t.id === 'fav' ? '<i class="heart" aria-hidden="true">♥</i>' : '';
-    return `<button class="tab tab-${t.id}" role="tab" data-tab="${t.id}">${mark}<span>${esc(t.label)}</span>${n !== '' ? `<sup>${n}</sup>` : ''}</button>`;
+    const left = t.id === 'buy' ? shopping.filter((x) => !x.done).length : 0;
+    return `<button class="tab tab-${t.id}" role="tab" data-tab="${t.id}">${mark}<span>${esc(t.label)}</span>${n !== '' ? `<sup>${n}</sup>` : left ? `<sup>${left}</sup>` : ''}</button>`;
   }).join('');
   $('#tabs').querySelectorAll('.tab').forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
   markTab();
@@ -159,14 +162,16 @@ function showTab(id) {
   if (id !== 'expenses' && !tabsDef().some((t) => t.id === id)) id = 'all';
   ui.tab = id; saveUi(); markTab();
   $('#btnExpenses').classList.toggle('on', id === 'expenses'); $('#btnExpenses').setAttribute('aria-pressed', id === 'expenses');
-  $('#view-list').hidden = ['map', 'weather', 'expenses'].includes(id);
+  $('#view-list').hidden = ['map', 'weather', 'expenses', 'buy'].includes(id);
   $('#view-map').hidden = id !== 'map';
   $('#view-weather').hidden = id !== 'weather';
   $('#view-expenses').hidden = id !== 'expenses';
-  $('#btnAdd').hidden = ['map', 'weather', 'expenses'].includes(id);
+  $('#view-buy').hidden = id !== 'buy';
+  $('#btnAdd').hidden = ['map', 'weather', 'expenses', 'buy'].includes(id);
   if (id === 'map') showMap();
   else if (id === 'weather') showWeather();
   else if (id === 'expenses') showExpenses();
+  else if (id === 'buy') renderShop();
   else renderList();
   window.scrollTo({ top: 0 });
 }
@@ -285,7 +290,7 @@ async function geocodeAddress() {
   }
   $('#geoMsg').textContent = 'לא נמצא. אפשר להעתיק קואורדינטות מ-Google Maps (לחיצה ארוכה על המקום)';
 }
-function refreshView() { if (ui.tab === 'map') showMap(); else if (ui.tab === 'expenses') showExpenses(); else if (ui.tab !== 'weather') renderList(); }
+function refreshView() { if (ui.tab === 'map') showMap(); else if (ui.tab === 'expenses') showExpenses(); else if (ui.tab === 'buy') renderShop(); else if (ui.tab !== 'weather') renderList(); }
 
 /* ---------- map ---------- */
 let map, markerLayer, markersDirty = true, focusOnMap = null;
@@ -495,7 +500,7 @@ async function searchMtn() {
 
 /* ---------- export / import ---------- */
 async function exportData() {
-  const payload = { app: 'vienna-xmas', exported_at: new Date().toISOString(), trip: state.trip, categories: state.categories, places: state.places, expenses, payers: meta.payers || null };
+  const payload = { app: 'vienna-xmas', exported_at: new Date().toISOString(), trip: state.trip, categories: state.categories, places: state.places, expenses, shopping, payers: meta.payers || null };
   const name = `vienna-places-${todayStr()}.json`;
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const file = new File([blob], name, { type: 'application/json' });
@@ -512,9 +517,10 @@ function readImport(file) {
     try {
       const j = JSON.parse(fr.result); const places = Array.isArray(j) ? j : (j.places || []);
       const exps = Array.isArray(j.expenses) ? j.expenses : [];
-      if (!Array.isArray(places) || (!places.length && !exps.length)) throw 0;
-      pendingImport = { ...j, places: places.map(normalize).filter((p) => p.name), expenses: exps };
-      $('#importChoice').hidden = false; $('#importMsg').textContent = `בקובץ ${pendingImport.places.length} מקומות ו-${exps.length} הוצאות`;
+      const shop = Array.isArray(j.shopping) ? j.shopping : [];
+      if (!Array.isArray(places) || (!places.length && !exps.length && !shop.length)) throw 0;
+      pendingImport = { ...j, places: places.map(normalize).filter((p) => p.name), expenses: exps, shopping: shop };
+      $('#importChoice').hidden = false; $('#importMsg').textContent = `בקובץ ${pendingImport.places.length} מקומות, ${exps.length} הוצאות ו-${shop.length} פריטים ברשימת הקניות`;
     } catch { $('#importMsg').textContent = 'הקובץ לא תקין'; }
   };
   fr.readAsText(file);
@@ -524,6 +530,7 @@ function doImport(mode) {
   let added = 0, updated = 0;
   if (Array.isArray(pendingImport.payers) && pendingImport.payers.length === 2 && !meta.payers) { meta.payers = pendingImport.payers; lsSet(LS_META, meta); }
   const expMsg = mergeExpenses(pendingImport.expenses || [], mode);
+  const shopMsg = mergeShopping(pendingImport.shopping || [], mode);
   if (mode === 'replace' && !pendingImport.places.length) { /* קובץ של הוצאות בלבד: לא נוגעים במקומות */ }
   else if (mode === 'replace') {
     applyData({ trip: pendingImport.trip, categories: pendingImport.categories, places: pendingImport.places });
@@ -539,7 +546,7 @@ function doImport(mode) {
   }
   pendingImport = null; $('#importChoice').hidden = true;
   savePlaces(); markersDirty = true; buildTabs(); refreshView();
-  $('#importMsg').textContent = (mode === 'replace' ? `✓ הוחלף: ${added} מקומות` : `✓ מקומות: נוספו ${added}, עודכנו ${updated}`) + `. ${expMsg}`;
+  $('#importMsg').textContent = (mode === 'replace' ? `✓ הוחלף: ${added} מקומות` : `✓ מקומות: נוספו ${added}, עודכנו ${updated}`) + `. ${expMsg}. ${shopMsg}`;
 }
 async function resetAll() {
   const b = $('#btnReset');
@@ -736,6 +743,114 @@ function mergeExpenses(list, mode) {
   let added = 0;
   for (const e of clean) { const ex = expenses.find((x) => x.id === e.id); if (ex) Object.assign(ex, e); else { expenses.push(e); added++; } }
   saveExp(); return `הוצאות: נוספו ${added}`;
+}
+
+/* ---------- shopping list ---------- */
+// כל פריט הוא טקסט קצר בלבד: {id, text, note, done}. נשמר בטלפון ועובר בייצוא/ייבוא
+const LS_SHOP = 'vienna.shopping.v1';
+let shopping = lsGet(LS_SHOP, []);
+let shopEditing = null, shopBulk = false;
+const saveShop = () => { lsSet(LS_SHOP, shopping); buildTabs(); };
+const shopId = () => 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+// "שוקולד מוצרט - לאמא" => טקסט + הערה
+function parseShopLine(line) {
+  const t = line.replace(/^\s*(?:[-*•▪◦☐☑✓✔]|\d+[.)])\s*/, '').trim();
+  if (!t) return null;
+  const m = /^(.+?)\s+[-–—]\s+(.+)$/.exec(t);
+  return m ? { text: m[1].trim(), note: m[2].trim() } : { text: t, note: '' };
+}
+function cleanShop(x) { return x && String(x.text || '').trim() ? { id: String(x.id || shopId()), text: String(x.text).trim().slice(0, 200), note: String(x.note || '').trim().slice(0, 200), done: !!x.done } : null; }
+// פריטים שנוספו ל-data.json (shopping) נכנסים פעם אחת לכל טלפון
+function syncShopSeed(seed) {
+  const list = (Array.isArray(seed.shopping) ? seed.shopping : []).map(cleanShop).filter(Boolean);
+  const seen = new Set(meta.shopSeen || []);
+  const have = new Set(shopping.map((x) => x.id));
+  const fresh = list.filter((x) => !seen.has(x.id) && !have.has(x.id));
+  meta.shopSeen = [...new Set([...seen, ...list.map((x) => x.id)])]; lsSet(LS_META, meta);
+  if (!fresh.length) return;
+  shopping.push(...fresh); saveShop(); if (ui.tab === 'buy') renderShop();
+}
+function shopRow(x) {
+  if (x.id === shopEditing) return `<li class="shop-item editing" data-id="${x.id}">
+    <input class="shop-ed-text" value="${esc(x.text)}" aria-label="מה לקנות">
+    <input class="shop-ed-note" value="${esc(x.note)}" placeholder="איפה / למי (לא חובה)" aria-label="הערה">
+    <div class="actions"><button class="btn small" data-act="save">שמירה</button><button class="btn quiet small" data-act="cancel">ביטול</button><button class="btn danger small" data-act="del">מחיקה</button></div></li>`;
+  return `<li class="shop-item ${x.done ? 'done' : ''}" data-id="${x.id}">
+    <button class="shop-chk" data-act="toggle" role="checkbox" aria-checked="${x.done}" aria-label="${x.done ? 'סימון שעוד לא נקנה' : 'סימון שנקנה'}"></button>
+    <button class="shop-txt" data-act="edit"><span>${esc(x.text)}</span>${x.note ? `<small>${esc(x.note)}</small>` : ''}</button></li>`;
+}
+function renderShop() {
+  const todo = shopping.filter((x) => !x.done), done = shopping.filter((x) => x.done);
+  $('#shop').innerHTML = `
+    <header class="exp-top">
+      <h2>רשימת קניות</h2>
+      <div class="exp-total"><b dir="ltr" class="num">${todo.length}</b><span>${shopping.length ? 'נשארו' : ''}</span></div>
+      <p class="small">${shopping.length ? `${done.length} מתוך ${shopping.length} כבר נקנו` : 'הרשימה ריקה. מוסיפים פריט למטה, או מדביקים רשימה שלמה'}</p>
+    </header>
+    <form class="exp-form shop-form" id="shopForm" autocomplete="off">
+      ${shopBulk ? `<textarea id="shopBulk" rows="7" placeholder="פריט בכל שורה. אפשר להוסיף הערה אחרי מקף, למשל:&#10;שוקולד מוצרט - לאמא&#10;תבלין פפריקה - Naschmarkt"></textarea>` : `
+      <input id="shopText" placeholder="מה לקנות? למשל קישוט לעץ" maxlength="200">
+      <input id="shopNote" placeholder="איפה / למי (לא חובה)" maxlength="200">`}
+      <div class="exp-row">
+        <button type="button" class="link" id="shopMode">${shopBulk ? 'חזרה להוספת פריט בודד' : 'הדבקת רשימה שלמה'}</button>
+        <div class="actions"><button class="btn" type="submit">${shopBulk ? 'הוספת כל השורות' : 'הוספה'}</button></div>
+      </div>
+    </form>
+    ${todo.length ? `<section class="shop-sec"><h3>לקנות</h3><ul class="shop-list">${todo.map(shopRow).join('')}</ul></section>` : ''}
+    ${done.length ? `<section class="shop-sec shop-done"><h3><span>נקנו</span><button class="link" id="shopClear">מחיקת מה שנקנה</button></h3><ul class="shop-list">${done.map(shopRow).join('')}</ul></section>` : ''}`;
+  bindShop();
+}
+function bindShop() {
+  $('#shopMode').onclick = () => { shopBulk = !shopBulk; renderShop(); (shopBulk ? $('#shopBulk') : $('#shopText')).focus(); };
+  $('#shopForm').onsubmit = (ev) => {
+    ev.preventDefault();
+    if (shopBulk) {
+      const items = $('#shopBulk').value.split(/\r?\n/).map(parseShopLine).filter(Boolean);
+      if (!items.length) { toast('אין שורות להוספה'); return; }
+      items.forEach((it) => shopping.push({ id: shopId(), ...it, done: false }));
+      shopBulk = false; saveShop(); renderShop(); toast(`נוספו ${items.length} פריטים`);
+    } else {
+      const text = $('#shopText').value.trim();
+      if (!text) { $('#shopText').focus(); return; }
+      shopping.push({ id: shopId(), text, note: $('#shopNote').value.trim(), done: false });
+      saveShop(); renderShop(); $('#shopText').focus();
+    }
+  };
+  $('#shop').querySelectorAll('.shop-item [data-act]').forEach((b) => (b.onclick = () => {
+    const id = b.closest('.shop-item').dataset.id, x = shopping.find((i) => i.id === id), act = b.dataset.act;
+    if (!x) return;
+    if (act === 'toggle') { x.done = !x.done; saveShop(); }
+    else if (act === 'edit') shopEditing = id;
+    else if (act === 'cancel') shopEditing = null;
+    else if (act === 'save') {
+      const row = b.closest('.shop-item'), t = row.querySelector('.shop-ed-text').value.trim();
+      if (!t) { toast('צריך לכתוב מה לקנות'); return; }
+      x.text = t; x.note = row.querySelector('.shop-ed-note').value.trim(); shopEditing = null; saveShop();
+    } else if (act === 'del') {
+      if (!b.dataset.confirm) { b.dataset.confirm = '1'; b.textContent = 'בטוח? לחצו שוב'; return; }
+      shopping = shopping.filter((i) => i.id !== id); shopEditing = null; saveShop(); toast('הפריט נמחק');
+    }
+    renderShop();
+  }));
+  const clr = $('#shopClear');
+  if (clr) clr.onclick = () => {
+    if (!clr.dataset.confirm) { clr.dataset.confirm = '1'; clr.textContent = 'בטוח? לחצו שוב'; return; }
+    const n = shopping.filter((x) => x.done).length;
+    shopping = shopping.filter((x) => !x.done); saveShop(); renderShop(); toast(`נמחקו ${n} פריטים`);
+  };
+}
+function mergeShopping(list, mode) {
+  const clean = list.map(cleanShop).filter(Boolean);
+  if (!clean.length) return 'רשימת קניות: ללא שינוי';
+  if (mode === 'replace') { shopping = clean; saveShop(); return `רשימת קניות: ${clean.length}`; }
+  let added = 0;
+  const key = (x) => x.text.toLowerCase();
+  for (const inc of clean) {
+    const ex = shopping.find((x) => x.id === inc.id) || shopping.find((x) => key(x) === key(inc));
+    if (ex) { ex.text = inc.text; ex.note = inc.note || ex.note; ex.done = ex.done || inc.done; }
+    else { shopping.push(inc); added++; }
+  }
+  saveShop(); return `רשימת קניות: נוספו ${added}`;
 }
 
 init();
