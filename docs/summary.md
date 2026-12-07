@@ -1,12 +1,12 @@
 # המלצות לווינה: 21-30.12.2026
 
-סה"כ 124 מקומות: 87 שלך ו-37 הצעות שלי (מסומנות "הצעה", בטבלאות נפרדות בכל קטגוריה). את הדירוגים העדכניים בגוגל לא יכולתי לבדוק, אז כדאי להציץ לפני שמחליטים.
+סה"כ 131 מקומות: 94 שלך ו-37 הצעות שלי (מסומנות "הצעה", בטבלאות נפרדות בכל קטגוריה). את הדירוגים העדכניים בגוגל לא יכולתי לבדוק, אז כדאי להציץ לפני שמחליטים.
 
 **חשוב לגבי חג המולד:** רוב שווקי חג המולד נסגרים ב-23.12, כך שהימים 21-23 הם החלון שלכם לרובם. אחרי שתחזרו מההרים (27-30) נשארים בעיקר שנברון (הופך לשוק ראש השנה), ולפעמים גם רטהאוס, סטפנספלאץ ומריה תרזה. התאריכים מבוססים על שנים קודמות, כדאי לבדוק באתרי השווקים קרוב לנסיעה.
 
 **לשים לב:** לפי גוגל מפות, Café Central סגור זמנית.
 
-## מסעדות (20)
+## מסעדות (23)
 
 | שם | כתובת | שעות | הערה | מקור |
 |---|---|---|---|---|
@@ -30,6 +30,9 @@
 | [Figlmüller](https://www.google.com/maps/search/?api=1&query=Figlm%C3%BCller%20Wien) | Wollzeile 5, 1010 Wien | כל יום, צהריים-ערב | שניצל ענק מפורסם (מאינסטגרם, נדב בורנשטיין) 🎄 חשוב להזמין מקום | אינסטגרם |
 | [Mochi](https://www.google.com/maps/search/?api=1&query=Mochi%20Wien) | Praterstraße 15, 1020 Wien | צהריים-ערב | מסעדה יפנית מוכרת (מאינסטגרם, נדב בורנשטיין) 🎄 כדאי להזמין מקום | אינסטגרם |
 | [MAST Weinbistro](https://www.google.com/maps/search/?api=1&query=MAST%20Weinbistro%20Wien) | Porzellangasse 53, 1090 Wien | ערב | ביסטרו יין עם מנות עונתיות (מאינסטגרם של המסעדה) | אינסטגרם |
+| [Brioche und Brösel](https://www.google.com/maps/search/?api=1&query=Brioche%20und%20Br%C3%B6sel%20Wien) | Rotenturmstraße 11, 1010 Wien | כל יום (לבדוק שעות לפני) | זול, בערך 25 יורו לזוג. המבורגר שניצל של פיגלמילר בלי ישיבה רשמית: ריבת בצל, מיונז פטרוזיליה ולימון כבוש | אינסטגרם |
+| [Cucina Itameshi](https://www.google.com/maps/search/?api=1&query=Cucina%20Itameshi%20Wien) | Praterstraße 70, 1020 Wien | ב'-ש' 12:00-23:00 | הכי בא לי לנסות! שילוב יצירתי של יפני ואיטלקי, מחיר בינוני (בערך 70 יורו לזוג). צריך להזמין מראש 🎄 בימים שלכם: פתוח 21-23 ו-28-30, סגור ביום ראשון 27.12. צריך להזמין מקום מראש | אינסטגרם |
+| [Zum Weißen Rauchfangkehrer](https://www.google.com/maps/search/?api=1&query=Zum%20Wei%C3%9Fen%20Rauchfangkehrer%20Wien) | Weihburggasse 4, 1010 Wien | כל יום 12:00-21:45 | רשות. אוכל אוסטרי קלאסי בבית היסטורי עם פסנתרן בלייב, מופיע במדריך מישלן. יקר יותר (בערך 130 יורו לזוג). המנה של הבית: שניצל וינאי 🎄 לבדוק שעות בחג | אינסטגרם |
 
 ### הצעות נוספות: מסעדות (7)
 
@@ -43,7 +46,7 @@
 | [Pizza Mari'](https://www.google.com/maps/search/?api=1&query=Pizza%20Mari%27%20Wien) | Leopoldsgasse 23a, 1020 Wien | צהריים-ערב | פיצה נפוליטנית מעולה | הצעה |
 | [Skopik & Lohn](https://www.google.com/maps/search/?api=1&query=Skopik%20%26%20Lohn%20Wien) | Leopoldsgasse 17, 1020 Wien | ערב | ביסטרו עם תקרה מצוירת מפורסמת, אוכל וינאי מודרני | הצעה |
 
-## בתי קפה (17)
+## בתי קפה (18)
 
 | שם | כתובת | שעות | הערה | מקור |
 |---|---|---|---|---|
@@ -58,12 +61,13 @@
 | [Öfferl - Wollzeile 31](https://www.google.com/maps/search/?api=1&query=%C3%96fferl%20-%20Wollzeile%2031%20Wien) | Wollzeile 31, 1010 Wien | בוקר-ערב | מאפייה וביסטרו (יש עוד סניפים, רק חלק הם גם ביסטרו) | רשימה בגוגל מפות |
 | [ERICH](https://www.google.com/maps/search/?api=1&query=ERICH%20Wien) | 1070 Wien (ליד St.-Ulrichs-Platz) | — | קפה ואוכל קליל מומלץ | רשימה בגוגל מפות |
 | [Gerstner K. u. K. Hofzuckerbäcker](https://www.google.com/maps/search/?api=1&query=Gerstner%20K.%20u.%20K.%20Hofzuckerb%C3%A4cker%20Wien) | Kärntner Straße 51, 1010 Wien | כל יום, בערך 10:00-23:00 | קונדיטוריה, בוקר וביסטרו, עיצוב מלכותי מדהים. הקפה והקייזרשמרן מעולים. מופיע גם ב-TikTok 🎄 הבניין מקושט מאוד בחג. לא הצליחו להזמין מקום, כדאי לנסות (באזור 17:00) | רשימה בגוגל מפות |
-| [Adlerhof](https://www.google.com/maps/search/?api=1&query=Adlerhof%20Wien) | Wien | בוקר | ארוחות בוקר נחמדות, עיצוב משגע לא זולה | פוסט פייסבוק |
+| [Adlerhof](https://www.google.com/maps/search/?api=1&query=Adlerhof%20Wien) | Burggasse 51, 1070 Wien | א'-ה' 8:00-24:00, ו'-ש' עד 2:00 | ארוחות בוקר ובראנץ' נחמדים, עיצוב משגע, לא זולה. קפה, ביסטרו ובר | פוסט פייסבוק |
 | [Klyo](https://www.google.com/maps/search/?api=1&query=Klyo%20Wien) | Uraniastraße 1, 1010 Wien (על תעלת הדנובה) | בוקר-צהריים | ארוחות בוקר וצהריים, בית קפה מעוצב על הדנובה. יפה וטעים, מרוחק מהעיר | פוסט פייסבוק |
 | [Palmenhaus](https://www.google.com/maps/search/?api=1&query=Palmenhaus%20Wien) | Burggarten 1, 1010 Wien | בוקר-ערב | בית קפה מעוצב בחממה, מקום מדהים! האוכל סביר, מאוד עמוס. מומלץ ביום בהיר ושמשי, עדיף לקראת שקיעה | פוסט פייסבוק |
 | [Café Landtmann](https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Landtmann%20Wien) | Universitätsring 4, 1010 Wien | כל יום 7:30-24:00 | בית קפה וינאי קלאסי (מ-TikTok) | TikTok |
 | [Café im Kunsthistorischen Museum](https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20im%20Kunsthistorischen%20Museum%20Wien) | Maria-Theresien-Platz, 1010 Wien (בתוך המוזיאון) | לפי שעות המוזיאון | בית קפה מרהיב מתחת לכיפה של המוזיאון לתולדות האמנות (מ-TikTok) | TikTok |
 | [PARÉMI Boulangerie – Pâtisserie](https://www.google.com/maps/search/?api=1&query=PAR%C3%89MI%20Boulangerie%20%E2%80%93%20P%C3%A2tisserie%20Wien) | 1010 Wien | בוקר-אחה"צ | "ממלכה של מאפים עם קרואסון" (מאינסטגרם, נדב בורנשטיין) | אינסטגרם |
+| [the crumble](https://www.google.com/maps/search/?api=1&query=the%20crumble%20Wien) | Schlösselgasse 18, 1080 Wien | ד'-א' 10:00-18:00 | קראמבלים, מומלץ. בר קינוחים וקפה ברובע ה-8 🎄 בימים שלכם: פתוח 23.12, 27.12 ו-30.12. סגור בימי שני ושלישי | רשימה בגוגל מפות |
 
 ### הצעות נוספות: בתי קפה (8)
 
@@ -102,7 +106,7 @@
 | [המוזיאון לתולדות האמנות (Kunsthistorisches Museum)](https://www.google.com/maps/search/?api=1&query=Kunsthistorisches%20Museum%20Wien) | Maria-Theresien-Platz, 1010 Wien | ג'-א' 10:00-18:00, ה' עד 21:00 | אחד המוזיאונים הגדולים באירופה. בית הקפה שלו כבר ברשימה | הצעה |
 | [הסצסיון (Secession)](https://www.google.com/maps/search/?api=1&query=Secession%20Wien) | Friedrichstraße 12, 1010 Wien | ג'-א' 10:00-18:00 | פריז בטהובן של קלימט, ליד הנאשמרקט | הצעה |
 
-## חנויות (16)
+## חנויות (17)
 
 | שם | כתובת | שעות | הערה | מקור |
 |---|---|---|---|---|
@@ -122,6 +126,7 @@
 | [רחוב קרנטנר (Kärntner Straße)](https://www.google.com/maps/search/?api=1&query=K%C3%A4rntner%20Stra%C3%9Fe%20Wien) | Kärntner Straße, 1010 Wien | ב'-ש' | רשתות וגם מותגי יוקרה. בפינה פפיון ענק של אורות 🎄 מקושט מאוד בחג, עדיף להגיע לקראת השקיעה ובערב | פוסט פייסבוק |
 | [Scotch & Soda](https://www.google.com/maps/search/?api=1&query=Scotch%20%26%20Soda%20Wien) | Wien | ב'-ש' | לבדוק לפני שהולכים שהסניף עדיין פתוח | סיון |
 | [L'Occitane en Provence](https://www.google.com/maps/search/?api=1&query=L%27Occitane%20en%20Provence%20Wien) | Wien (כמה סניפים במרכז) | ב'-ש' | הקישור מחפש את הסניפים בווינה | סיון |
+| [Duft und Kultur](https://www.google.com/maps/search/?api=1&query=Duft%20und%20Kultur%20Wien) | Tuchlauben 17, 1010 Wien | ב'-ש' (לבדוק שעות לפני) | בשמים ומוצרי ניחוח של בתי בושם קטנים. מקום טוב למתנות לחג (מהאינסטגרם של ninwien) | אינסטגרם |
 
 ### הצעות נוספות: חנויות (14)
 
@@ -158,23 +163,25 @@
 | [Kleinod](https://www.google.com/maps/search/?api=1&query=Kleinod%20Wien) | Singerstraße 7, 1010 Wien | ערב-לילה | בר קוקטיילים מעוצב ליד סטפנספלאץ | הצעה |
 | [Das Dachboden](https://www.google.com/maps/search/?api=1&query=Das%20Dachboden%20Wien) | Lerchenfelder Straße 1-3, 1070 Wien (מלון 25hours) | אחה"צ-לילה | בר על הגג עם נוף לעיר | הצעה |
 
-## חג המולד: שווקים ורחובות (13)
+## חג המולד: שווקים ורחובות (15)
 
 | שם | כתובת | שעות | הערה | מקור |
 |---|---|---|---|---|
-| [שוק חג המולד בכיכר העירייה (Rathausplatz)](https://www.google.com/maps/search/?api=1&query=Rathausplatz%20Wien) | Rathausplatz, 1010 Wien | בערך 10:00-22:00 | השוק הכי גדול. הסרט בכניסה, משטח החלקה על הקרח, גלגל ענק ומתקני שעשועים. קנו פרצל ענקי שהיה יבש: עדיף לקנות רק מה שמכינים במקום (מגוגנים או אופים) 🎄 בדרך כלל פתוח עד 26.12. לבדוק תאריכים | פוסט פייסבוק |
+| [שוק חג המולד בכיכר העירייה (Rathausplatz)](https://www.google.com/maps/search/?api=1&query=Rathausplatz%20Wien) | Rathausplatz, 1010 Wien | כל יום 10:00-22:00, וביום 24.12 עד 18:30 | השוק הכי מפורסם: בית העירייה ברקע, עץ ענק, פארק מלא אורות ומתחם החלקה. לטעום: גלוויין/פונץ', ערמונים קלויים, קזה-קריינר. מהפוסט: הלב בכניסה, גלגל ענק ומתקנים. פרצל ענק היה יבש, עדיף לקנות רק מה שמכינים במקום 🚇 U2 – Rathaus 🎄 פתוח עד 26.12 | פוסט פייסבוק |
 | [שוק חג המולד במריה תרזה (Maria-Theresien-Platz)](https://www.google.com/maps/search/?api=1&query=Maria-Theresien-Platz%20Wien) | Maria-Theresien-Platz, 1010 Wien | בערך 11:00-21:00 | בין שני המוזיאונים 🎄 בדרך כלל פתוח עד 26.12. לבדוק תאריכים | פוסט פייסבוק |
-| [שוק חג המולד בארמון שנברון](https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%95%D7%A7%20%D7%97%D7%92%20%D7%94%D7%9E%D7%95%D7%9C%D7%93%20%D7%91%D7%90%D7%A8%D7%9E%D7%95%D7%9F%20%D7%A9%D7%A0%D7%91%D7%A8%D7%95%D7%9F%20Wien) | Schloss Schönbrunn, 1130 Wien | בערך 10:00-21:00 | בערב! שוק מלכותי מול הארמון, מלא דוכנים 🎄 אחרי 26.12 הופך לשוק ראש השנה, פתוח עד תחילת ינואר. מתאים גם ל-27-30 | פוסט פייסבוק |
-| [שוק חג המולד בארמון בלוודר](https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%95%D7%A7%20%D7%97%D7%92%20%D7%94%D7%9E%D7%95%D7%9C%D7%93%20%D7%91%D7%90%D7%A8%D7%9E%D7%95%D7%9F%20%D7%91%D7%9C%D7%95%D7%95%D7%93%D7%A8%20Wien) | Prinz-Eugen-Straße 27, 1030 Wien | בערך 11:00-21:00 | 🎄 בדרך כלל נסגר ב-23.12 | פוסט פייסבוק |
-| [שוק חג המולד בסטפנספלאץ](https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%95%D7%A7%20%D7%97%D7%92%20%D7%94%D7%9E%D7%95%D7%9C%D7%93%20%D7%91%D7%A1%D7%98%D7%A4%D7%A0%D7%A1%D7%A4%D7%9C%D7%90%D7%A5%20Wien) | Stephansplatz, 1010 Wien | בערך 11:00-21:00 | בערב! המון דוכנים, גם מזכרות וגם אוכל. סוג של לביבת ענק עם טופינגס מעולה, וסופגניה שהייתה ממש סתמית 🎄 בדרך כלל פתוח עד 26.12. לבדוק תאריכים | פוסט פייסבוק |
-| [שוק Am Hof](https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%95%D7%A7%20Am%20Hof%20Wien) | Am Hof, 1010 Wien | בערך 11:00-21:00 | שוק מהמם מלא אוכל. הכי טעימות היו הלחמניות בריוש האווריריות עם רוטב וניל. לחפש את דוכן הרקלט (תפוחי אדמה עם גבינה נמסה). להביא מזומן, לא בכל מקום מקבלים אשראי 🎄 בדרך כלל נסגר ב-23.12 | פוסט פייסבוק |
-| [שוק ספיטלברג (Spittelberg)](https://www.google.com/maps/search/?api=1&query=Spittelberg%20Wien) | Spittelberggasse, 1070 Wien | בערך 14:00-21:00 (בסופ"ש מוקדם יותר) | 🎄 בדרך כלל נסגר ב-23.12 | פוסט פייסבוק |
+| [שוק חג המולד בארמון שנברון](https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%95%D7%A7%20%D7%97%D7%92%20%D7%94%D7%9E%D7%95%D7%9C%D7%93%20%D7%91%D7%90%D7%A8%D7%9E%D7%95%D7%9F%20%D7%A9%D7%A0%D7%91%D7%A8%D7%95%D7%9F%20Wien) | Schloss Schönbrunn, 1130 Wien | עד 23.12: 10:00-21:00. ביום 24.12: 10:00-16:00. 25.12-6.1: 10:00-19:00 | שוק גדול מול הארמון המואר, כוכב ענק בכניסה. קרוסלה, גלגל ענק, החלקה. חדש: Sternensalon, מתחם מקורה ומחומם עם מרפסת פנורמית. כדאי לטייל קודם בארמון ובגנים ולהגיע לקראת החשכה 🚇 U4 – Schönbrunn 🎄 פתוח עד 6.1.2027, אז מתאים גם ל-27-30 | פוסט פייסבוק |
+| [שוק חג המולד בארמון בלוודר](https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%95%D7%A7%20%D7%97%D7%92%20%D7%94%D7%9E%D7%95%D7%9C%D7%93%20%D7%91%D7%90%D7%A8%D7%9E%D7%95%D7%9F%20%D7%91%D7%9C%D7%95%D7%95%D7%93%D7%A8%20Wien) | Prinz-Eugen-Straße 27, 1030 Wien | עד 23.12: א'-ו' 11:00-21:00, סופ"ש 10:00-21:00. 24-31.12: 11:00-17:00 | שוק קטן ויפה מול בלוודר העליון, הארמון משתקף במים. מושלם לשקיעה ולצילום, אפשר לשלב עם אוסף האמנות 🚇 חשמלית D – Schloss Belvedere 🎄 פתוח עד 31.12, אז מתאים גם ל-27-30 (עד 17:00) | פוסט פייסבוק |
+| [שוק חג המולד בסטפנספלאץ](https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%95%D7%A7%20%D7%97%D7%92%20%D7%94%D7%9E%D7%95%D7%9C%D7%93%20%D7%91%D7%A1%D7%98%D7%A4%D7%A0%D7%A1%D7%A4%D7%9C%D7%90%D7%A5%20Wien) | Stephansplatz, 1010 Wien | כל יום 11:00-21:00, ביום 24.12 עד 16:00, בימים 25-26.12 עד 19:00 | למרגלות הקתדרלה המוארת: קישוטים, מאכלים אוסטריים ושתייה חמה. להמשיך ברגל לגראבן ולקרנטנר שטראסה. מהפוסט: לביבת ענק עם טופינגס מעולה, הסופגניה הייתה סתמית 🚇 U1/U3 – Stephansplatz 🎄 פתוח עד 26.12 | פוסט פייסבוק |
+| [שוק Am Hof](https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%95%D7%A7%20Am%20Hof%20Wien) | Am Hof, 1010 Wien | ב'-ה' 11:00-21:00, ו'-א' 10:00-21:00. אוכל ושתייה עד 22:00 | אמנות, עבודות יד ומתנות בכיכר היסטורית. סיבוב מומלץ: פרייונג, אם הוף, גראבן, סטפנספלאץ. מהפוסט: מלא אוכל, הכי טעימות הלחמניות בריוש עם רוטב וניל. לחפש את דוכן הרקלט. להביא מזומן, לא בכל מקום מקבלים אשראי 🚇 U3 – Herrengasse 🎄 פתוח עד 23.12 | פוסט פייסבוק |
+| [שוק ספיטלברג (Spittelberg)](https://www.google.com/maps/search/?api=1&query=Spittelberg%20Wien) | Spittelberggasse, 1070 Wien | א'-ו' 14:00-21:30, סופ"ש וחגים 11:00-21:30 | סמטאות עתיקות ברובע 7, גלריות וברים. הכי שמח בערב. עמוס מאוד בסופ"ש: להגיע מוקדם או באמצע השבוע. צמוד לרובע המוזיאונים 🚇 U3 – Volkstheater 🎄 פתוח עד 23.12 | פוסט פייסבוק |
 | [שוק האוניברסיטה (Altes AKH)](https://www.google.com/maps/search/?api=1&query=Altes%20AKH%20Wien) | Spitalgasse 2, 1090 Wien | — | 🎄 בדרך כלל נסגר ב-23.12 | פוסט פייסבוק |
-| [שוק קארל פלאץ (Karlsplatz)](https://www.google.com/maps/search/?api=1&query=Karlsplatz%20Wien) | Karlsplatz, 1040 Wien | בערך 12:00-20:00 | שוק אמנות ועבודות יד מול כנסיית קרל 🎄 בדרך כלל נסגר ב-23.12 | פוסט פייסבוק |
-| [Altwiener Christkindlmarkt (Freyung)](https://www.google.com/maps/search/?api=1&query=Altwiener%20Christkindlmarkt%20%28Freyung%29%20Wien) | Freyung, 1010 Wien | בערך 10:00-21:00 | שוק קטן מלא עבודות יד 🎄 בדרך כלל נסגר ב-23.12 | TikTok |
+| [שוק קארל פלאץ (Karlsplatz)](https://www.google.com/maps/search/?api=1&query=Karlsplatz%20Wien) | Karlsplatz, 1040 Wien | אמנות 12:00-20:00, אוכל ושתייה עד 21:00 | שוק האמנים: עבודות יד מקוריות, אוכל אורגני (מרקים, מאפים). טוב למתנה אחרת. מול כנסיית קרל 🚇 U1/U4 – Karlsplatz 🎄 פתוח עד 23.12 | פוסט פייסבוק |
+| [Altwiener Christkindlmarkt (Freyung)](https://www.google.com/maps/search/?api=1&query=Altwiener%20Christkindlmarkt%20%28Freyung%29%20Wien) | Freyung, 1010 Wien | כל יום 10:00-21:00 | אחד הוותיקים (מסורת מ-1772): עבודות יד, קרמיקה ומאכלים מסורתיים. אווירת וינה הישנה. לשלב עם אם הוף 🚇 U3 – Herrengasse 🎄 פתוח עד 23.12 | TikTok |
 | [רחוב גרבן (Graben)](https://www.google.com/maps/search/?api=1&query=Graben%20Wien) | Graben, 1010 Wien | תמיד | רחוב מקושט 🎄 אורות חג. עדיף לקראת השקיעה ובערב | פוסט פייסבוק |
 | [רחוב קולמרקט (Kohlmarkt)](https://www.google.com/maps/search/?api=1&query=Kohlmarkt%20Wien) | Kohlmarkt, 1010 Wien | תמיד | רחוב מקושט, מותגי יוקרה 🎄 אורות חג. עדיף לקראת השקיעה ובערב | פוסט פייסבוק |
 | [Sluka](https://www.google.com/maps/search/?api=1&query=Sluka%20Wien) | Rathausplatz 8, 1010 Wien | — | קונדיטוריה מקושטת (בפוסט כתוב ברחוב Kärntner, לבדוק את הסניף) | פוסט פייסבוק |
+| [חורף ברובע המוזיאונים (Winter im MQ)](https://www.google.com/maps/search/?api=1&query=Winter%20im%20MQ%20Wien) | Museumsplatz 1, 1070 Wien | א'-ו' 16:00-23:00, סופ"ש וחגים 14:00-23:00 | פחות שוק, יותר בילוי ערב: פונץ', מוזיקה ודי-ג'ייז. צמוד לשפיטלברג 🚇 U2/U3 – Volkstheater 🎄 פתוח עד 23.12 | סיון |
+| [שוק פארק טורקנשנץ (Türkenschanzpark)](https://www.google.com/maps/search/?api=1&query=T%C3%BCrkenschanzpark%20Wien) | Türkenschanzpark, 1180 Wien | א'-ו' מ-15:00, סופ"ש מ-12:00. עבודות יד עד 21:00, אוכל עד 22:00 | מקומי. שוק רומנטי עם הרבה פחות תיירים, ברובע 18. עם שלג נראה כמו נרניה 🚇 אוטובוס 10A/37A/40A – Dänenstraße 🎄 פתוח עד 23.12 | סיון |
 
 ## שונות ואטרקציות (9)
 

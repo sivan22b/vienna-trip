@@ -5,6 +5,7 @@ const LS_PLACES = 'vienna.places.v1';
 const LS_META = 'vienna.meta.v1';
 const LS_UI = 'vienna.ui.v1';
 const LS_WX = 'vienna.weather.v1';
+const LS_TIPS = 'vienna.tips.v1';
 
 const VIENNA = { name: 'וינה', lat: 48.2082, lng: 16.3738 };
 const TZ = 'Europe/Vienna';
@@ -27,6 +28,7 @@ let state = {
   trip: { weather_start: '2026-12-20', start: '2026-12-21', end: '2026-12-30', away: ['2026-12-24', '2026-12-25', '2026-12-26'] },
   categories: { ...CAT_DEFAULT },
   places: [],
+  tips: {},
 };
 let meta = { mountain: null }; // {name, lat, lng}
 let ui = { tab: 'all', origin: 'all', hideVisited: false, q: '' };
@@ -62,13 +64,14 @@ function applyData(d) {
   if (d.trip) state.trip = { ...state.trip, ...d.trip };
   state.categories = { ...CAT_DEFAULT, ...(d.categories || {}) };
   state.places = (d.places || []).map(normalize);
+  if (d.tips) { state.tips = d.tips; lsSet(LS_TIPS, d.tips); }
 }
 function normalize(p) {
   const num = (v) => (v === '' || v === null || v === undefined || isNaN(Number(v)) ? null : Number(v));
   return {
     id: p.id ?? null, name: String(p.name || '').trim(), category: CAT_ORDER.includes(p.category) ? p.category : 'misc',
     address: p.address || '', lat: num(p.lat), lng: num(p.lng), hours: p.hours || '',
-    christmas_note: p.christmas_note || '', note: p.note || '', source: p.source || 'app',
+    christmas_note: p.christmas_note || '', note: p.note || '', station: p.station || '', rev: Number(p.rev) || 0, source: p.source || 'app',
     gmaps_url: p.gmaps_url || '', visited: !!p.visited, suggested: !!p.suggested, favorite: !!p.favorite,
   };
 }
@@ -77,12 +80,34 @@ function maxId(list) { return list.reduce((m, p) => Math.max(m, Number(p.id) || 
 async function syncSeed() {
   let seed; try { seed = await loadSeed(); } catch { return; }
   syncShopSeed(seed); setHotelSeed(seed);
+  if (seed.tips) { state.tips = seed.tips; lsSet(LS_TIPS, seed.tips); }
   if (seed.trip) state.trip = { ...state.trip, ...seed.trip };
   const removed = new Set(seed.removed_ids || []);
   const before = state.places.length;
   state.places = state.places.filter((p) => !(removed.has(p.id) && p.source !== 'app'));
   const dropped = before - state.places.length;
   if (dropped) { savePlaces(); markersDirty = true; buildTabs(); refreshView(); }
+  // מקומות קיימים שקיבלו כתובת ומיקום ב-data.json: ממלאים רק אם בטלפון עדיין חסר, בלי לדרוס עריכות
+  const seedById = new Map((seed.places || []).map((p) => [Number(p.id), p]));
+  let filled = false;
+  state.places.forEach((p) => {
+    const s = seedById.get(Number(p.id));
+    if (!s || p.source === 'app' || s.name !== p.name || p.lat != null || s.lat == null) return;
+    p.lat = s.lat; p.lng = s.lng;
+    if (!p.address || p.address === 'Wien') p.address = s.address;
+    filled = true;
+  });
+  // מקומות שעודכנו ב-data.json (rev עלה): מעדכנים שעות, הערות והגעה. ביקרנו ומועדף נשמרים
+  let updated = 0;
+  state.places.forEach((p) => {
+    const s = seedById.get(Number(p.id));
+    if (!s || p.source === 'app' || s.name !== p.name || !(Number(s.rev) > (p.rev || 0))) return;
+    for (const k of ['address', 'hours', 'christmas_note', 'note', 'station']) p[k] = s[k] || '';
+    if (s.lat != null) { p.lat = s.lat; p.lng = s.lng; }
+    p.rev = Number(s.rev); updated++;
+  });
+  if (filled || updated) { savePlaces(); markersDirty = true; refreshView(); }
+  if (updated) toast(`עודכנו ${updated} מקומות`);
   const seen = meta.seedMax ?? 122;
   const names = new Set(state.places.map((p) => p.name.trim().toLowerCase()));
   const fresh = (seed.places || []).filter((p) => Number(p.id) > seen && !names.has(String(p.name).trim().toLowerCase())).map(normalize);
@@ -97,6 +122,7 @@ function nextId() { return state.places.reduce((m, p) => Math.max(m, Number(p.id
 
 async function init() {
   meta = lsGet(LS_META, meta);
+  state.tips = lsGet(LS_TIPS, {});
   ui = { ...ui, ...lsGet(LS_UI, {}) };
   const saved = lsGet(LS_PLACES, null);
   if (saved && Array.isArray(saved.places)) applyData(saved);
@@ -188,7 +214,7 @@ function filtered() {
     if (ui.origin === 'mine' && p.suggested) return false;
     if (ui.origin === 'suggested' && !p.suggested) return false;
     if (ui.hideVisited && p.visited) return false;
-    if (q && ![p.name, p.address, p.note, p.hours, p.christmas_note].join(' ').toLowerCase().includes(q)) return false;
+    if (q && ![p.name, p.address, p.note, p.hours, p.christmas_note, p.station].join(' ').toLowerCase().includes(q)) return false;
     return true;
   }).sort((a, b) => (a.visited - b.visited) || (a.suggested - b.suggested) || CAT_ORDER.indexOf(a.category) - CAT_ORDER.indexOf(b.category));
 }
@@ -197,7 +223,8 @@ function renderList() {
   const visited = list.filter((p) => p.visited).length;
   $('#count').textContent = `${list.length} מקומות${visited ? `, ביקרנו ב-${visited}` : ''}`;
   if (!list.length) { $('#cards').innerHTML = `<li class="empty">${ui.tab === 'fav' ? 'עוד לא סימנתם מועדפים. לחיצה על הלב ליד מקום מוסיפה אותו לכאן.' : 'אין מקומות שמתאימים לסינון. אפשר להוסיף מקום בכפתור הפלוס.'}</li>`; return; }
-  $('#cards').innerHTML = list.map(cardHtml).join('');
+  const tip = (state.tips || {})[ui.tab];
+  $('#cards').innerHTML = (tip ? `<li class="tab-tip">${tip.split('\n').map((t) => `<p>${esc(t)}</p>`).join('')}</li>` : '') + list.map(cardHtml).join('');
 }
 function cardHtml(p) {
   const catLabel = CAT_SHORT[p.category] || state.categories[p.category] || CAT_DEFAULT[p.category];
@@ -213,6 +240,7 @@ function cardHtml(p) {
     <dl class="facts">
       ${p.address ? `<div><dt>כתובת</dt><dd dir="auto">${esc(p.address)}</dd></div>` : ''}
       ${p.hours ? `<div><dt>שעות</dt><dd dir="auto">${esc(p.hours)}</dd></div>` : ''}
+      ${p.station ? `<div><dt>הגעה</dt><dd dir="auto">${esc(p.station)}</dd></div>` : ''}
     </dl>
     ${p.christmas_note ? `<p class="xmas"><b>בחג:</b> ${esc(p.christmas_note)}</p>` : ''}
     ${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}
@@ -248,7 +276,7 @@ function openEdit(p) {
   $('#editTitle').textContent = p ? 'עריכת מקום' : 'מקום חדש';
   $('#btnDelete').hidden = !p;
   const v = p || { category: CAT_ORDER.includes(ui.tab) ? ui.tab : 'restaurants', suggested: false, visited: false };
-  for (const k of ['name', 'category', 'address', 'lat', 'lng', 'hours', 'christmas_note', 'note', 'gmaps_url']) f.elements[k].value = v[k] ?? '';
+  for (const k of ['name', 'category', 'address', 'lat', 'lng', 'hours', 'station', 'christmas_note', 'note', 'gmaps_url']) f.elements[k].value = v[k] ?? '';
   f.elements.suggested.checked = !!v.suggested; f.elements.favorite.checked = !!v.favorite; f.elements.visited.checked = !!v.visited;
   $('#dlgEdit').showModal();
 }
@@ -258,13 +286,13 @@ function saveEdit(e) {
   const data = normalize({
     name: el.name.value, category: el.category.value, address: el.address.value.trim(),
     lat: el.lat.value.trim().replace(',', '.'), lng: el.lng.value.trim().replace(',', '.'),
-    hours: el.hours.value.trim(), christmas_note: el.christmas_note.value.trim(), note: el.note.value.trim(),
+    hours: el.hours.value.trim(), station: el.station.value.trim(), christmas_note: el.christmas_note.value.trim(), note: el.note.value.trim(),
     gmaps_url: el.gmaps_url.value.trim(), suggested: el.suggested.checked, visited: el.visited.checked, favorite: el.favorite.checked,
   });
   if (!data.name) { el.name.focus(); return; }
   if (editingId !== null) {
     const p = state.places.find((x) => x.id === editingId);
-    Object.assign(p, { ...data, id: p.id, source: p.source });
+    Object.assign(p, { ...data, id: p.id, source: p.source, rev: p.rev });
     toast('השינויים נשמרו');
   } else {
     state.places.push({ ...data, id: nextId(), source: 'app' });
