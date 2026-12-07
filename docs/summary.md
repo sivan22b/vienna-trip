@@ -181,7 +181,7 @@
 | [רחוב קולמרקט (Kohlmarkt)](https://www.google.com/maps/search/?api=1&query=Kohlmarkt%20Wien) | Kohlmarkt, 1010 Wien | תמיד | רחוב מקושט, מותגי יוקרה 🎄 אורות חג. עדיף לקראת השקיעה ובערב | פוסט פייסבוק |
 | [Sluka](https://www.google.com/maps/search/?api=1&query=Sluka%20Wien) | Rathausplatz 8, 1010 Wien | — | קונדיטוריה מקושטת (בפוסט כתוב ברחוב Kärntner, לבדוק את הסניף) | פוסט פייסבוק |
 | [חורף ברובע המוזיאונים (Winter im MQ)](https://www.google.com/maps/search/?api=1&query=Winter%20im%20MQ%20Wien) | Museumsplatz 1, 1070 Wien | א'-ו' 16:00-23:00, סופ"ש וחגים 14:00-23:00 | פחות שוק, יותר בילוי ערב: פונץ', מוזיקה ודי-ג'ייז. צמוד לשפיטלברג 🚇 U2/U3 – Volkstheater 🎄 פתוח עד 23.12 | סיון |
-| [שוק פארק טורקנשנץ (Türkenschanzpark)](https://www.google.com/maps/search/?api=1&query=T%C3%BCrkenschanzpark%20Wien) | Türkenschanzpark, 1180 Wien | א'-ו' מ-15:00, סופ"ש מ-12:00 (שעת סגירה: לבדוק) | מקומי. שוק רומנטי עם הרבה פחות תיירים, ברובע 18 🚇 אוטובוס 10A/37A/40A – Dänenstraße 🎄 פתוח עד 23.12 | סיון |
+| [שוק פארק טורקנשנץ (Türkenschanzpark)](https://www.google.com/maps/search/?api=1&query=T%C3%BCrkenschanzpark%20Wien) | Türkenschanzpark, 1180 Wien | א'-ו' מ-15:00, סופ"ש מ-12:00. עבודות יד עד 21:00, אוכל עד 22:00 | מקומי. שוק רומנטי עם הרבה פחות תיירים, ברובע 18. עם שלג נראה כמו נרניה 🚇 אוטובוס 10A/37A/40A – Dänenstraße 🎄 פתוח עד 23.12 | סיון |
 
 ## שונות ואטרקציות (9)
 
