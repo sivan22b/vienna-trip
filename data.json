@@ -867,13 +867,15 @@
       "address": "Rathausplatz, 1010 Wien",
       "lat": 48.2108,
       "lng": 16.3575,
-      "hours": "בערך 10:00-22:00",
-      "christmas_note": "בדרך כלל פתוח עד 26.12. לבדוק תאריכים",
-      "note": "השוק הכי גדול. הסרט בכניסה, משטח החלקה על הקרח, גלגל ענק ומתקני שעשועים. קנו פרצל ענקי שהיה יבש: עדיף לקנות רק מה שמכינים במקום (מגוגנים או אופים)",
+      "hours": "כל יום 10:00-22:00, וביום 24.12 עד 18:30",
+      "christmas_note": "פתוח עד 26.12",
+      "note": "השוק הכי מפורסם: בית העירייה ברקע, עץ ענק, פארק מלא אורות ומתחם החלקה. לטעום: גלוויין/פונץ', ערמונים קלויים, קזה-קריינר. מהפוסט: הלב בכניסה, גלגל ענק ומתקנים. פרצל ענק היה יבש, עדיף לקנות רק מה שמכינים במקום",
       "source": "facebook_post",
       "gmaps_url": "https://www.google.com/maps/search/?api=1&query=Rathausplatz%20Wien",
       "visited": false,
-      "suggested": false
+      "suggested": false,
+      "station": "U2 – Rathaus",
+      "rev": 1
     },
     {
       "id": 59,
@@ -897,13 +899,15 @@
       "address": "Schloss Schönbrunn, 1130 Wien",
       "lat": 48.1849,
       "lng": 16.3122,
-      "hours": "בערך 10:00-21:00",
-      "christmas_note": "אחרי 26.12 הופך לשוק ראש השנה, פתוח עד תחילת ינואר. מתאים גם ל-27-30",
-      "note": "בערב! שוק מלכותי מול הארמון, מלא דוכנים",
+      "hours": "עד 23.12: 10:00-21:00. ביום 24.12: 10:00-16:00. 25.12-6.1: 10:00-19:00",
+      "christmas_note": "פתוח עד 6.1.2027, אז מתאים גם ל-27-30",
+      "note": "שוק גדול מול הארמון המואר, כוכב ענק בכניסה. קרוסלה, גלגל ענק, החלקה. חדש: Sternensalon, מתחם מקורה ומחומם עם מרפסת פנורמית. כדאי לטייל קודם בארמון ובגנים ולהגיע לקראת החשכה",
       "source": "facebook_post",
       "gmaps_url": "https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%95%D7%A7%20%D7%97%D7%92%20%D7%94%D7%9E%D7%95%D7%9C%D7%93%20%D7%91%D7%90%D7%A8%D7%9E%D7%95%D7%9F%20%D7%A9%D7%A0%D7%91%D7%A8%D7%95%D7%9F%20Wien",
       "visited": false,
-      "suggested": false
+      "suggested": false,
+      "station": "U4 – Schönbrunn",
+      "rev": 1
     },
     {
       "id": 61,
@@ -912,13 +916,15 @@
       "address": "Prinz-Eugen-Straße 27, 1030 Wien",
       "lat": 48.1915,
       "lng": 16.3809,
-      "hours": "בערך 11:00-21:00",
-      "christmas_note": "בדרך כלל נסגר ב-23.12",
-      "note": "",
+      "hours": "עד 23.12: א'-ו' 11:00-21:00, סופ\"ש 10:00-21:00. 24-31.12: 11:00-17:00",
+      "christmas_note": "פתוח עד 31.12, אז מתאים גם ל-27-30 (עד 17:00)",
+      "note": "שוק קטן ויפה מול בלוודר העליון, הארמון משתקף במים. מושלם לשקיעה ולצילום, אפשר לשלב עם אוסף האמנות",
       "source": "facebook_post",
       "gmaps_url": "https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%95%D7%A7%20%D7%97%D7%92%20%D7%94%D7%9E%D7%95%D7%9C%D7%93%20%D7%91%D7%90%D7%A8%D7%9E%D7%95%D7%9F%20%D7%91%D7%9C%D7%95%D7%95%D7%93%D7%A8%20Wien",
       "visited": false,
-      "suggested": false
+      "suggested": false,
+      "station": "חשמלית D – Schloss Belvedere",
+      "rev": 1
     },
     {
       "id": 62,
@@ -927,13 +933,15 @@
       "address": "Stephansplatz, 1010 Wien",
       "lat": 48.2085,
       "lng": 16.3728,
-      "hours": "בערך 11:00-21:00",
-      "christmas_note": "בדרך כלל פתוח עד 26.12. לבדוק תאריכים",
-      "note": "בערב! המון דוכנים, גם מזכרות וגם אוכל. סוג של לביבת ענק עם טופינגס מעולה, וסופגניה שהייתה ממש סתמית",
+      "hours": "כל יום 11:00-21:00, ביום 24.12 עד 16:00, בימים 25-26.12 עד 19:00",
+      "christmas_note": "פתוח עד 26.12",
+      "note": "למרגלות הקתדרלה המוארת: קישוטים, מאכלים אוסטריים ושתייה חמה. להמשיך ברגל לגראבן ולקרנטנר שטראסה. מהפוסט: לביבת ענק עם טופינגס מעולה, הסופגניה הייתה סתמית",
       "source": "facebook_post",
       "gmaps_url": "https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%95%D7%A7%20%D7%97%D7%92%20%D7%94%D7%9E%D7%95%D7%9C%D7%93%20%D7%91%D7%A1%D7%98%D7%A4%D7%A0%D7%A1%D7%A4%D7%9C%D7%90%D7%A5%20Wien",
       "visited": false,
-      "suggested": false
+      "suggested": false,
+      "station": "U1/U3 – Stephansplatz",
+      "rev": 1
     },
     {
       "id": 63,
@@ -942,13 +950,15 @@
       "address": "Am Hof, 1010 Wien",
       "lat": 48.2112,
       "lng": 16.3676,
-      "hours": "בערך 11:00-21:00",
-      "christmas_note": "בדרך כלל נסגר ב-23.12",
-      "note": "שוק מהמם מלא אוכל. הכי טעימות היו הלחמניות בריוש האווריריות עם רוטב וניל. לחפש את דוכן הרקלט (תפוחי אדמה עם גבינה נמסה). להביא מזומן, לא בכל מקום מקבלים אשראי",
+      "hours": "ב'-ה' 11:00-21:00, ו'-א' 10:00-21:00. אוכל ושתייה עד 22:00",
+      "christmas_note": "פתוח עד 23.12",
+      "note": "אמנות, עבודות יד ומתנות בכיכר היסטורית. סיבוב מומלץ: פרייונג, אם הוף, גראבן, סטפנספלאץ. מהפוסט: מלא אוכל, הכי טעימות הלחמניות בריוש עם רוטב וניל. לחפש את דוכן הרקלט. להביא מזומן, לא בכל מקום מקבלים אשראי",
       "source": "facebook_post",
       "gmaps_url": "https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%95%D7%A7%20Am%20Hof%20Wien",
       "visited": false,
-      "suggested": false
+      "suggested": false,
+      "station": "U3 – Herrengasse",
+      "rev": 1
     },
     {
       "id": 64,
@@ -957,13 +967,15 @@
       "address": "Spittelberggasse, 1070 Wien",
       "lat": 48.2027,
       "lng": 16.354,
-      "hours": "בערך 14:00-21:00 (בסופ\"ש מוקדם יותר)",
-      "christmas_note": "בדרך כלל נסגר ב-23.12",
-      "note": "",
+      "hours": "א'-ו' 14:00-21:30, סופ\"ש וחגים 11:00-21:30",
+      "christmas_note": "פתוח עד 23.12",
+      "note": "סמטאות עתיקות ברובע 7, גלריות וברים. הכי שמח בערב. עמוס מאוד בסופ\"ש: להגיע מוקדם או באמצע השבוע. צמוד לרובע המוזיאונים",
       "source": "facebook_post",
       "gmaps_url": "https://www.google.com/maps/search/?api=1&query=Spittelberg%20Wien",
       "visited": false,
-      "suggested": false
+      "suggested": false,
+      "station": "U3 – Volkstheater",
+      "rev": 1
     },
     {
       "id": 65,
@@ -987,13 +999,15 @@
       "address": "Karlsplatz, 1040 Wien",
       "lat": 48.1985,
       "lng": 16.3717,
-      "hours": "בערך 12:00-20:00",
-      "christmas_note": "בדרך כלל נסגר ב-23.12",
-      "note": "שוק אמנות ועבודות יד מול כנסיית קרל",
+      "hours": "אמנות 12:00-20:00, אוכל ושתייה עד 21:00",
+      "christmas_note": "פתוח עד 23.12",
+      "note": "שוק האמנים: עבודות יד מקוריות, אוכל אורגני (מרקים, מאפים). טוב למתנה אחרת. מול כנסיית קרל",
       "source": "facebook_post",
       "gmaps_url": "https://www.google.com/maps/search/?api=1&query=Karlsplatz%20Wien",
       "visited": false,
-      "suggested": false
+      "suggested": false,
+      "station": "U1/U4 – Karlsplatz",
+      "rev": 1
     },
     {
       "id": 67,
@@ -1002,13 +1016,15 @@
       "address": "Freyung, 1010 Wien",
       "lat": 48.2112,
       "lng": 16.3647,
-      "hours": "בערך 10:00-21:00",
-      "christmas_note": "בדרך כלל נסגר ב-23.12",
-      "note": "שוק קטן מלא עבודות יד",
+      "hours": "כל יום 10:00-21:00",
+      "christmas_note": "פתוח עד 23.12",
+      "note": "אחד הוותיקים (מסורת מ-1772): עבודות יד, קרמיקה ומאכלים מסורתיים. אווירת וינה הישנה. לשלב עם אם הוף",
       "source": "tiktok",
       "gmaps_url": "https://www.google.com/maps/search/?api=1&query=Altwiener%20Christkindlmarkt%20%28Freyung%29%20Wien",
       "visited": false,
-      "suggested": false
+      "suggested": false,
+      "station": "U3 – Herrengasse",
+      "rev": 1
     },
     {
       "id": 68,
@@ -1955,11 +1971,48 @@
       "gmaps_url": "https://www.google.com/maps/search/?api=1&query=Zum%20Wei%C3%9Fen%20Rauchfangkehrer%20Wien",
       "visited": false,
       "suggested": false
+    },
+    {
+      "id": 131,
+      "name": "חורף ברובע המוזיאונים (Winter im MQ)",
+      "category": "christmas",
+      "address": "Museumsplatz 1, 1070 Wien",
+      "lat": 48.2035,
+      "lng": 16.3585,
+      "hours": "א'-ו' 16:00-23:00, סופ\"ש וחגים 14:00-23:00",
+      "christmas_note": "פתוח עד 23.12",
+      "note": "פחות שוק, יותר בילוי ערב: פונץ', מוזיקה ודי-ג'ייז. צמוד לשפיטלברג",
+      "source": "sivan_chat",
+      "gmaps_url": "https://www.google.com/maps/search/?api=1&query=Winter%20im%20MQ%20Wien",
+      "visited": false,
+      "suggested": false,
+      "station": "U2/U3 – Volkstheater",
+      "rev": 1
+    },
+    {
+      "id": 132,
+      "name": "שוק פארק טורקנשנץ (Türkenschanzpark)",
+      "category": "christmas",
+      "address": "Türkenschanzpark, 1180 Wien",
+      "lat": 48.2353,
+      "lng": 16.3307,
+      "hours": "א'-ו' מ-15:00, סופ\"ש מ-12:00 (שעת סגירה: לבדוק)",
+      "christmas_note": "פתוח עד 23.12",
+      "note": "מקומי. שוק רומנטי עם הרבה פחות תיירים, ברובע 18",
+      "source": "sivan_chat",
+      "gmaps_url": "https://www.google.com/maps/search/?api=1&query=T%C3%BCrkenschanzpark%20Wien",
+      "visited": false,
+      "suggested": false,
+      "station": "אוטובוס 10A/37A/40A – Dänenstraße",
+      "rev": 1
     }
   ],
   "removed_ids": [
     57
   ],
+  "tips": {
+    "christmas": "שימו לב: רוב השווקים נסגרים ב-23.12. אחרי החג נשארים רק שנברון (עד 6.1), בלוודר (עד 31.12), ורטהאוס וסטפנספלאץ (עד 26.12). ב-24.12 כולם נסגרים מוקדם.\nטיפ: לא לנסות להספיק הכול. פרייונג + אם הוף + סטפנספלאץ הם סיבוב אחד בהליכה, וכך גם שפיטלברג + רובע המוזיאונים."
+  },
   "shopping": [
     {
       "id": "s1",
