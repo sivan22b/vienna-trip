@@ -1,6 +1,6 @@
 # המלצות לווינה: 21-30.12.2026
 
-סה"כ 124 מקומות: 87 שלך ו-37 הצעות שלי (מסומנות "הצעה", בטבלאות נפרדות בכל קטגוריה). את הדירוגים העדכניים בגוגל לא יכולתי לבדוק, אז כדאי להציץ לפני שמחליטים.
+סה"כ 126 מקומות: 89 שלך ו-37 הצעות שלי (מסומנות "הצעה", בטבלאות נפרדות בכל קטגוריה). את הדירוגים העדכניים בגוגל לא יכולתי לבדוק, אז כדאי להציץ לפני שמחליטים.
 
 **חשוב לגבי חג המולד:** רוב שווקי חג המולד נסגרים ב-23.12, כך שהימים 21-23 הם החלון שלכם לרובם. אחרי שתחזרו מההרים (27-30) נשארים בעיקר שנברון (הופך לשוק ראש השנה), ולפעמים גם רטהאוס, סטפנספלאץ ומריה תרזה. התאריכים מבוססים על שנים קודמות, כדאי לבדוק באתרי השווקים קרוב לנסיעה.
 
@@ -43,7 +43,7 @@
 | [Pizza Mari'](https://www.google.com/maps/search/?api=1&query=Pizza%20Mari%27%20Wien) | Leopoldsgasse 23a, 1020 Wien | צהריים-ערב | פיצה נפוליטנית מעולה | הצעה |
 | [Skopik & Lohn](https://www.google.com/maps/search/?api=1&query=Skopik%20%26%20Lohn%20Wien) | Leopoldsgasse 17, 1020 Wien | ערב | ביסטרו עם תקרה מצוירת מפורסמת, אוכל וינאי מודרני | הצעה |
 
-## בתי קפה (17)
+## בתי קפה (18)
 
 | שם | כתובת | שעות | הערה | מקור |
 |---|---|---|---|---|
@@ -58,12 +58,13 @@
 | [Öfferl - Wollzeile 31](https://www.google.com/maps/search/?api=1&query=%C3%96fferl%20-%20Wollzeile%2031%20Wien) | Wollzeile 31, 1010 Wien | בוקר-ערב | מאפייה וביסטרו (יש עוד סניפים, רק חלק הם גם ביסטרו) | רשימה בגוגל מפות |
 | [ERICH](https://www.google.com/maps/search/?api=1&query=ERICH%20Wien) | 1070 Wien (ליד St.-Ulrichs-Platz) | — | קפה ואוכל קליל מומלץ | רשימה בגוגל מפות |
 | [Gerstner K. u. K. Hofzuckerbäcker](https://www.google.com/maps/search/?api=1&query=Gerstner%20K.%20u.%20K.%20Hofzuckerb%C3%A4cker%20Wien) | Kärntner Straße 51, 1010 Wien | כל יום, בערך 10:00-23:00 | קונדיטוריה, בוקר וביסטרו, עיצוב מלכותי מדהים. הקפה והקייזרשמרן מעולים. מופיע גם ב-TikTok 🎄 הבניין מקושט מאוד בחג. לא הצליחו להזמין מקום, כדאי לנסות (באזור 17:00) | רשימה בגוגל מפות |
-| [Adlerhof](https://www.google.com/maps/search/?api=1&query=Adlerhof%20Wien) | Wien | בוקר | ארוחות בוקר נחמדות, עיצוב משגע לא זולה | פוסט פייסבוק |
+| [Adlerhof](https://www.google.com/maps/search/?api=1&query=Adlerhof%20Wien) | Burggasse 51, 1070 Wien | א'-ה' 8:00-24:00, ו'-ש' עד 2:00 | ארוחות בוקר ובראנץ' נחמדים, עיצוב משגע, לא זולה. קפה, ביסטרו ובר | פוסט פייסבוק |
 | [Klyo](https://www.google.com/maps/search/?api=1&query=Klyo%20Wien) | Uraniastraße 1, 1010 Wien (על תעלת הדנובה) | בוקר-צהריים | ארוחות בוקר וצהריים, בית קפה מעוצב על הדנובה. יפה וטעים, מרוחק מהעיר | פוסט פייסבוק |
 | [Palmenhaus](https://www.google.com/maps/search/?api=1&query=Palmenhaus%20Wien) | Burggarten 1, 1010 Wien | בוקר-ערב | בית קפה מעוצב בחממה, מקום מדהים! האוכל סביר, מאוד עמוס. מומלץ ביום בהיר ושמשי, עדיף לקראת שקיעה | פוסט פייסבוק |
 | [Café Landtmann](https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Landtmann%20Wien) | Universitätsring 4, 1010 Wien | כל יום 7:30-24:00 | בית קפה וינאי קלאסי (מ-TikTok) | TikTok |
 | [Café im Kunsthistorischen Museum](https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20im%20Kunsthistorischen%20Museum%20Wien) | Maria-Theresien-Platz, 1010 Wien (בתוך המוזיאון) | לפי שעות המוזיאון | בית קפה מרהיב מתחת לכיפה של המוזיאון לתולדות האמנות (מ-TikTok) | TikTok |
 | [PARÉMI Boulangerie – Pâtisserie](https://www.google.com/maps/search/?api=1&query=PAR%C3%89MI%20Boulangerie%20%E2%80%93%20P%C3%A2tisserie%20Wien) | 1010 Wien | בוקר-אחה"צ | "ממלכה של מאפים עם קרואסון" (מאינסטגרם, נדב בורנשטיין) | אינסטגרם |
+| [the crumble](https://www.google.com/maps/search/?api=1&query=the%20crumble%20Wien) | Schlösselgasse 18, 1080 Wien | ד'-א' 10:00-18:00 | קראמבלים, מומלץ. בר קינוחים וקפה ברובע ה-8 🎄 בימים שלכם: פתוח 23.12, 27.12 ו-30.12. סגור בימי שני ושלישי | רשימה בגוגל מפות |
 
 ### הצעות נוספות: בתי קפה (8)
 
@@ -102,7 +103,7 @@
 | [המוזיאון לתולדות האמנות (Kunsthistorisches Museum)](https://www.google.com/maps/search/?api=1&query=Kunsthistorisches%20Museum%20Wien) | Maria-Theresien-Platz, 1010 Wien | ג'-א' 10:00-18:00, ה' עד 21:00 | אחד המוזיאונים הגדולים באירופה. בית הקפה שלו כבר ברשימה | הצעה |
 | [הסצסיון (Secession)](https://www.google.com/maps/search/?api=1&query=Secession%20Wien) | Friedrichstraße 12, 1010 Wien | ג'-א' 10:00-18:00 | פריז בטהובן של קלימט, ליד הנאשמרקט | הצעה |
 
-## חנויות (16)
+## חנויות (17)
 
 | שם | כתובת | שעות | הערה | מקור |
 |---|---|---|---|---|
@@ -122,6 +123,7 @@
 | [רחוב קרנטנר (Kärntner Straße)](https://www.google.com/maps/search/?api=1&query=K%C3%A4rntner%20Stra%C3%9Fe%20Wien) | Kärntner Straße, 1010 Wien | ב'-ש' | רשתות וגם מותגי יוקרה. בפינה פפיון ענק של אורות 🎄 מקושט מאוד בחג, עדיף להגיע לקראת השקיעה ובערב | פוסט פייסבוק |
 | [Scotch & Soda](https://www.google.com/maps/search/?api=1&query=Scotch%20%26%20Soda%20Wien) | Wien | ב'-ש' | לבדוק לפני שהולכים שהסניף עדיין פתוח | סיון |
 | [L'Occitane en Provence](https://www.google.com/maps/search/?api=1&query=L%27Occitane%20en%20Provence%20Wien) | Wien (כמה סניפים במרכז) | ב'-ש' | הקישור מחפש את הסניפים בווינה | סיון |
+| [Duft und Kultur](https://www.google.com/maps/search/?api=1&query=Duft%20und%20Kultur%20Wien) | Tuchlauben 17, 1010 Wien | ב'-ש' (לבדוק שעות לפני) | בשמים ומוצרי ניחוח של בתי בושם קטנים. מקום טוב למתנות לחג (מהאינסטגרם של ninwien) | אינסטגרם |
 
 ### הצעות נוספות: חנויות (14)
 

@@ -83,6 +83,17 @@ async function syncSeed() {
   state.places = state.places.filter((p) => !(removed.has(p.id) && p.source !== 'app'));
   const dropped = before - state.places.length;
   if (dropped) { savePlaces(); markersDirty = true; buildTabs(); refreshView(); }
+  // מקומות קיימים שקיבלו כתובת ומיקום ב-data.json: ממלאים רק אם בטלפון עדיין חסר, בלי לדרוס עריכות
+  const seedById = new Map((seed.places || []).map((p) => [Number(p.id), p]));
+  let filled = false;
+  state.places.forEach((p) => {
+    const s = seedById.get(Number(p.id));
+    if (!s || p.source === 'app' || s.name !== p.name || p.lat != null || s.lat == null) return;
+    p.lat = s.lat; p.lng = s.lng;
+    if (!p.address || p.address === 'Wien') p.address = s.address;
+    filled = true;
+  });
+  if (filled) { savePlaces(); markersDirty = true; refreshView(); }
   const seen = meta.seedMax ?? 122;
   const names = new Set(state.places.map((p) => p.name.trim().toLowerCase()));
   const fresh = (seed.places || []).filter((p) => Number(p.id) > seen && !names.has(String(p.name).trim().toLowerCase())).map(normalize);
