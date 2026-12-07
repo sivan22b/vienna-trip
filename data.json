@@ -1909,6 +1909,52 @@
       "gmaps_url": "https://www.google.com/maps/search/?api=1&query=the%20crumble%20Wien",
       "visited": false,
       "suggested": false
+    },
+    {
+      "id": 128,
+      "name": "Brioche und Brösel",
+      "category": "restaurants",
+      "address": "Rotenturmstraße 11, 1010 Wien",
+      "lat": 48.2097,
+      "lng": 16.3746,
+      "hours": "כל יום (לבדוק שעות לפני)",
+      "christmas_note": "",
+      "note": "זול, בערך 25 יורו לזוג. המבורגר שניצל של פיגלמילר בלי ישיבה רשמית: ריבת בצל, מיונז פטרוזיליה ולימון כבוש",
+      "source": "instagram",
+      "gmaps_url": "https://www.google.com/maps/search/?api=1&query=Brioche%20und%20Br%C3%B6sel%20Wien",
+      "visited": false,
+      "suggested": false
+    },
+    {
+      "id": 129,
+      "name": "Cucina Itameshi",
+      "category": "restaurants",
+      "address": "Praterstraße 70, 1020 Wien",
+      "lat": 48.2168,
+      "lng": 16.3918,
+      "hours": "ב'-ש' 12:00-23:00",
+      "christmas_note": "בימים שלכם: פתוח 21-23 ו-28-30, סגור ביום ראשון 27.12. צריך להזמין מקום מראש",
+      "note": "הכי בא לי לנסות! שילוב יצירתי של יפני ואיטלקי, מחיר בינוני (בערך 70 יורו לזוג). צריך להזמין מראש",
+      "source": "instagram",
+      "gmaps_url": "https://www.google.com/maps/search/?api=1&query=Cucina%20Itameshi%20Wien",
+      "visited": false,
+      "suggested": false,
+      "favorite": true
+    },
+    {
+      "id": 130,
+      "name": "Zum Weißen Rauchfangkehrer",
+      "category": "restaurants",
+      "address": "Weihburggasse 4, 1010 Wien",
+      "lat": 48.2064,
+      "lng": 16.3727,
+      "hours": "כל יום 12:00-21:45",
+      "christmas_note": "לבדוק שעות בחג",
+      "note": "רשות. אוכל אוסטרי קלאסי בבית היסטורי עם פסנתרן בלייב, מופיע במדריך מישלן. יקר יותר (בערך 130 יורו לזוג). המנה של הבית: שניצל וינאי",
+      "source": "instagram",
+      "gmaps_url": "https://www.google.com/maps/search/?api=1&query=Zum%20Wei%C3%9Fen%20Rauchfangkehrer%20Wien",
+      "visited": false,
+      "suggested": false
     }
   ],
   "removed_ids": [
