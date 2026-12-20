@@ -79,7 +79,7 @@ function maxId(list) { return list.reduce((m, p) => Math.max(m, Number(p.id) || 
 // מקומות חדשים שנוספו ל-data.json אחרי ההתקנה מתווספים אוטומטית, בלי לגעת בשינויים שלכם
 async function syncSeed() {
   let seed; try { seed = await loadSeed(); } catch { return; }
-  syncShopSeed(seed); setHotelSeed(seed);
+  syncShopSeed(seed); setHotelSeed(seed); setPlanSeed(seed);
   if (seed.tips) { state.tips = seed.tips; lsSet(LS_TIPS, seed.tips); }
   if (seed.trip) state.trip = { ...state.trip, ...seed.trip };
   const removed = new Set(seed.removed_ids || []);
@@ -127,7 +127,7 @@ async function init() {
   const saved = lsGet(LS_PLACES, null);
   if (saved && Array.isArray(saved.places)) applyData(saved);
   else {
-    try { const seed = await loadSeed(); applyData(seed); meta.seedMax = maxId(seed.places); lsSet(LS_META, meta); savePlaces(); syncShopSeed(seed); setHotelSeed(seed); }
+    try { const seed = await loadSeed(); applyData(seed); meta.seedMax = maxId(seed.places); lsSet(LS_META, meta); savePlaces(); syncShopSeed(seed); setHotelSeed(seed); setPlanSeed(seed); }
     catch { toast('לא הצלחתי לטעון את הרשימה. נסו שוב כשיש אינטרנט'); }
   }
   buildTabs(); buildCatSelect(); bindUi(); countdown();
@@ -162,6 +162,7 @@ function tabsDef() {
   return [
     { id: 'all', label: 'הכל', icon: '📋' },
     { id: 'fav', label: 'מועדפים', icon: '❤️' },
+    { id: 'plan', label: 'לו״ז', icon: '🗓️' },
     ...CAT_ORDER.map((c) => ({ id: c, label: CAT_SHORT[c] || state.categories[c] || CAT_DEFAULT[c], icon: CAT_ICON[c] })),
     { id: 'map', label: 'מפה', icon: '🗺️' },
     { id: 'weather', label: 'מזג אוויר', icon: '❄️' },
@@ -189,20 +190,23 @@ function showTab(id) {
   if (id !== 'expenses' && !tabsDef().some((t) => t.id === id)) id = 'all';
   ui.tab = id; saveUi(); markTab();
   $('#btnExpenses').classList.toggle('on', id === 'expenses'); $('#btnExpenses').setAttribute('aria-pressed', id === 'expenses');
-  $('#view-list').hidden = ['map', 'weather', 'expenses', 'buy', 'hotel'].includes(id);
+  $('#view-list').hidden = ['map', 'weather', 'expenses', 'buy', 'hotel', 'plan'].includes(id);
   $('#view-map').hidden = id !== 'map';
   $('#view-weather').hidden = id !== 'weather';
   $('#view-expenses').hidden = id !== 'expenses';
   $('#view-buy').hidden = id !== 'buy';
   $('#view-hotel').hidden = id !== 'hotel';
-  $('#btnAdd').hidden = ['map', 'weather', 'expenses', 'buy', 'hotel'].includes(id);
+  $('#view-plan').hidden = id !== 'plan';
+  $('#btnAdd').hidden = ['map', 'weather', 'expenses', 'buy', 'hotel', 'plan'].includes(id);
   if (id === 'map') showMap();
   else if (id === 'weather') showWeather();
   else if (id === 'expenses') showExpenses();
   else if (id === 'buy') renderShop();
   else if (id === 'hotel') renderHotel();
+  else if (id === 'plan') renderPlan();
   else renderList();
   window.scrollTo({ top: 0 });
+  if (id === 'plan') jumpToToday();
 }
 
 /* ---------- list ---------- */
@@ -321,7 +325,7 @@ async function geocodeAddress() {
   }
   $('#geoMsg').textContent = 'לא נמצא. אפשר להעתיק קואורדינטות מ-Google Maps (לחיצה ארוכה על המקום)';
 }
-function refreshView() { if (ui.tab === 'map') showMap(); else if (ui.tab === 'expenses') showExpenses(); else if (ui.tab === 'buy') renderShop(); else if (ui.tab === 'hotel') renderHotel(); else if (ui.tab !== 'weather') renderList(); }
+function refreshView() { if (ui.tab === 'map') showMap(); else if (ui.tab === 'expenses') showExpenses(); else if (ui.tab === 'buy') renderShop(); else if (ui.tab === 'hotel') renderHotel(); else if (ui.tab === 'plan') renderPlan(); else if (ui.tab !== 'weather') renderList(); }
 
 /* ---------- map ---------- */
 let map, markerLayer, markersDirty = true, focusOnMap = null;
@@ -965,5 +969,38 @@ function mergeHotel(h) {
   }
   saveHotel();
 }
+
+/* ---------- daily schedule ---------- */
+// הלו"ז מגיע מ-data.json (schedule), שנבנה מ-docs/schedule.md. נשמר בטלפון כדי שיעבוד גם בלי אינטרנט
+let planSeed = lsGet('vienna.planSeed.v1', null);
+function setPlanSeed(seed) {
+  if (!seed || !seed.schedule) return;
+  planSeed = seed.schedule; lsSet('vienna.planSeed.v1', planSeed);
+  if (ui.tab === 'plan') renderPlan();
+}
+const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+// [סוג המקום] מוצג באותיות קטנות, ⭐ ו-💡 נשארים כמו שהם
+const planText = (t) => esc(t).replace(/\[([^\]]+)\]/g, '<small class="plan-type">$1</small>');
+function renderPlan() {
+  const s = planSeed || {}, days = Array.isArray(s.days) ? s.days : [], today = todayIso();
+  const item = (x) => `<li class="plan-item"><span class="plan-time">${esc(x.time || '')}</span><div class="plan-what" dir="rtl">${planText(x.text)}</div></li>`;
+  $('#plan').innerHTML = `
+    <header class="exp-top">
+      <h2>${esc(s.title || 'לו״ז')}</h2>
+      ${(s.intro || []).map((l) => `<p class="small" dir="rtl">${esc(l)}</p>`).join('')}
+    </header>
+    ${days.length ? '' : '<p class="small">עוד אין לו״ז. הוא יופיע כאן אחרי העדכון הבא של האפליקציה.</p>'}
+    ${days.map((d) => {
+      const isToday = (d.dates || []).includes(today);
+      return `<section class="shop-sec plan-day${isToday ? ' today' : ''}" data-dates="${esc((d.dates || []).join(' '))}">
+        <h3><span>${esc(d.label)}</span>${isToday ? '<span class="plan-now">היום</span>' : ''}</h3>
+        ${d.title ? `<p class="plan-title" dir="rtl">${planText(d.title)}</p>` : ''}
+        ${(d.items || []).length ? `<ul class="shop-list">${d.items.map(item).join('')}</ul>` : ''}
+        ${(d.alts || []).map((a) => `<p class="plan-alt" dir="rtl">${planText(a)}</p>`).join('')}
+      </section>`;
+    }).join('')}
+    ${(s.extra || []).map((e) => `<section class="shop-sec"><h3>${esc(e.title)}</h3><ul class="shop-list">${(e.items || []).map(item).join('')}</ul></section>`).join('')}`;
+}
+function jumpToToday() { const t = $('#plan .plan-day.today'); if (t) t.scrollIntoView({ block: 'start' }); }
 
 init();

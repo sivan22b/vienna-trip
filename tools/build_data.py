@@ -246,6 +246,63 @@ HOTEL = {
     ],
 }
 
+# ---------- daily schedule (tab "לו״ז") ----------
+# The plan lives in docs/schedule.md: "## " starts a day, "- " lines are the day's items
+# ("- 10:00: text" or "- ערב: text" puts the label in the time column), "חלופות" lines are the
+# day's alternatives, and sections after "---" are general notes. Edit the md and rerun.
+def parse_schedule(path):
+    import re
+    if not os.path.exists(path):
+        return None
+    sched = {"title": "", "intro": [], "days": [], "extra": []}
+    cur = None; extra = False
+    for raw in open(path, encoding="utf-8").read().splitlines():
+        line = raw.rstrip()
+        if not line.strip():
+            continue
+        if line.startswith("# "):
+            sched["title"] = re.sub(r"\s*\(.*?\)\s*$", "", line[2:].strip())
+            continue
+        if line.strip() == "---":
+            extra = True; cur = None; continue
+        if line.startswith("## "):
+            head = line[3:].strip()
+            if extra and head.startswith("שלך שעוד לא שובצו"):
+                cur = None; continue  # planning to-do list, not for the app
+            if extra:
+                cur = {"title": head, "items": []}; sched["extra"].append(cur); continue
+            m = re.search(r"(\d{1,2})(?:-(\d{1,2}))?\.12", head)
+            first = int(m.group(1)) if m else None
+            last = int(m.group(2)) if m and m.group(2) else first
+            name, _, title = head.partition(" · ")
+            cur = {"label": name.strip(), "title": title.strip(),
+                   "dates": [f"2026-12-{d:02d}" for d in range(first, last + 1)] if first else [],
+                   "items": [], "alts": []}
+            sched["days"].append(cur); continue
+        if cur is None:
+            if not extra and not sched["days"]:
+                sched["intro"].append(line.strip())
+            continue
+        t = line.strip()
+        if t.startswith("- "):
+            t = t[2:].strip()
+            time = ""
+            m = re.match(r"^([^:⭐💡\[]{1,14}):\s+(.*)$", t)
+            if m and "חלופ" not in m.group(1):
+                time, t = m.group(1).strip(), m.group(2).strip()
+            elif re.match(r"^\d{1,2}:\d{2}:\s", t):
+                time, t = t.split(": ", 1)
+            cur["items"].append({"time": time, "text": t})
+        elif t.startswith("(") and cur.get("items"):
+            cur["items"][-1]["text"] += " " + t
+        elif "alts" in cur:
+            cur["alts"].append(t)
+        else:
+            cur["items"].append({"time": "", "text": t})
+    return sched
+
+SCHEDULE = parse_schedule(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "schedule.md"))
+
 meta = {
     "trip": {"city": "Vienna", "weather_start": "2026-12-20", "start": "2026-12-21", "end": "2026-12-30", "away": ["2026-12-24", "2026-12-25", "2026-12-26"]},
     "categories": {"restaurants": "מסעדות", "cafes": "בתי קפה", "museums": "מוזיאונים", "shops": "חנויות", "bars": "ברים", "christmas": "חג המולד: שווקים ורחובות", "misc": "שונות ואטרקציות"},
@@ -255,6 +312,8 @@ meta = {
     "shopping": SHOPPING,
     "hotel": HOTEL,
 }
+if SCHEDULE:
+    meta["schedule"] = SCHEDULE
 # data.json goes to the repo root (served by the app); summary.md to docs/.
 # Override with OUT_DIR=/some/folder to write both files somewhere else.
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

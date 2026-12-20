@@ -1,5 +1,5 @@
 // Service worker: האפליקציה עובדת גם בלי אינטרנט
-const VERSION = 'v18';
+const VERSION = 'v19';
 const SHELL = `shell-${VERSION}`;
 const TILES = 'tiles-v1';
 const ASSETS = [
